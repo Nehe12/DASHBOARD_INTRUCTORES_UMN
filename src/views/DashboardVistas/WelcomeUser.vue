@@ -28,30 +28,47 @@
               </v-card-text>
           </v-card>
           </v-col>
-          <v-col cols="12" sm="8" md="3" lg="4">
+          <!-- <v-col cols="12" sm="8" md="3" lg="4">
             <v-card class="instructor-card" elevation="6">
                 <BubbleChart/>
             <v-card-text>
                 <div class="text-center">
                   <p class="subheading">¡Cantidad de dicipulos inactivos y activos!</p>
-                  <!-- <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p> -->
+                  
                 </div>
               </v-card-text>
           </v-card>
-          </v-col>
+          </v-col> -->
+          
+          
           <v-col cols="12" sm="8" md="3" lg="4">
             <v-card class="instructor-card" elevation="6">
               <v-card-text>
                 <div class="text-center">
                   <p class="subheading">¡Cantidad de dicipulos inactivos y activos!</p>
-                  <!-- <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p> -->
+                  
                 </div>
               </v-card-text>
                 <BarChart :status_assigned="status_assigned"/>
             
           </v-card>
           </v-col>
-          
+          <v-col cols="12" sm="8" md="3" lg="4">
+            <v-card class="instructor-card" elevation="6">
+              <v-row justify="center">
+                <v-col cols="12" sm="6" md="6">
+                  <v-img src="../../assets/images/IWG-Spanish-blue.png" class="instructor-image" max-width="200"
+                    max-height="200" contain aspect-ratio="1.5"></v-img>
+                </v-col>
+              </v-row>
+              <v-card-text>
+                <div class="text-center">
+                  <h1 class="headline">¡Bienvenido, Pastor!</h1>
+                  <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </v-col>
         </v-row>
         
         <v-card class="mt-5" elevation="12">
@@ -303,7 +320,7 @@
 </template>
 <script>
 import BarChart from '../../components/templates/BarChar.vue'
-import BubbleChart from '../../components/templates/BubbleChart.vue'
+//import BubbleChart from '../../components/templates/BubbleChart.vue'
 import SimpleTable from '@/components/templates/SimpleTable.vue'
 import LineChart from '../../components/templates/LineChart.vue'
 // import Tables from '../../components/tables/Tables.vue'
@@ -339,7 +356,7 @@ export default {
     components: {
       LineChartGenerator,
       BarChart,
-      BubbleChart,
+      //BubbleChart,
       SimpleTable,
       LineChart ,
       // Tables
