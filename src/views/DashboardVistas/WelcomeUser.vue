@@ -549,7 +549,7 @@ export default {
     margin: -2rem 2rem 0 2rem ; /* Arriba, Derecha, Abajo, Izquierda */
   }
   .div_title_card{
-    padding: 1rem 0 2rem 0;
+    padding: 1rem 2rem 2rem 2rem;
     margin: 0 2rem 0 2rem
   }
 

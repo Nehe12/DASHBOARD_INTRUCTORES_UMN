@@ -9,7 +9,7 @@
       {{ snackbarMessage }}
       <v-btn @click="snackbar = false" icon> </v-btn>
     </v-snackbar>
-      <v-content>
+      <v-content class="logins">
        
           <v-row aling="center" justify="center" class="logins">
             <v-col cols="10" sm="6" md="6">
