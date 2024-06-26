@@ -10,7 +10,7 @@
       <v-btn @click="snackbar = false" icon> </v-btn>
     </v-snackbar>
       <v-content>
-        <!-- <v-container class="fill-heigth" fluid> -->
+       
           <v-row aling="center" justify="center">
             <v-col cols="10" sm="6" md="6">
               <v-card class="elevation-10">
@@ -72,7 +72,7 @@
               </v-card>
             </v-col>
           </v-row>
-        <!-- </v-container> -->
+      
       </v-content>
     </v-app>
   </template>
