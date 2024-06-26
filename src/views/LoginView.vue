@@ -11,7 +11,7 @@
     </v-snackbar>
       <v-content>
        
-          <v-row aling="center" justify="center">
+          <v-row aling="center" justify="center" class="logins">
             <v-col cols="10" sm="6" md="6">
               <v-card class="elevation-10">
                 <v-window>
@@ -241,4 +241,7 @@
     color: white !important;
     cursor: pointer !important;
   }
+  .logins {
+    margin-top: 2rem;
+}
   </style>
