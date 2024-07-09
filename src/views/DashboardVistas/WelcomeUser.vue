@@ -1,6 +1,6 @@
 <template>  
     <div v-if="userRol == 1">
-      
+      <div class="content">
         <v-row >
           
           <v-col cols="12" sm="8" md="3" lg="4">
@@ -23,22 +23,11 @@
             <v-card-text>
                 <div class="text-center">
                   <p class="subheading">Cantidad de Discipulos por sexo</p>
-                  <!-- <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p> -->
                 </div>
               </v-card-text>
           </v-card>
           </v-col>
-          <!-- <v-col cols="12" sm="8" md="3" lg="4">
-            <v-card class="instructor-card" elevation="6">
-                <BubbleChart/>
-            <v-card-text>
-                <div class="text-center">
-                  <p class="subheading">¡Cantidad de dicipulos inactivos y activos!</p>
-                  
-                </div>
-              </v-card-text>
-          </v-card>
-          </v-col> -->
+         
           
           
           <v-col cols="12" sm="8" md="3" lg="4">
@@ -63,53 +52,49 @@
               </v-row>
               <v-card-text>
                 <div class="text-center">
-                  <h1 class="headline">¡Bienvenido, Pastor!</h1>
+                  <h1 class="headline">¡Bienvenido, Instructor!</h1>
                   <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p>
                 </div>
               </v-card-text>
             </v-card>
           </v-col>
         </v-row>
+      </div>  
         
-        <v-card class="mt-5" elevation="12">
-          <v-row class="div_title_card">
-            <v-col col="10">
-              
-            <h3>¡Discipulos agregados recientemente!</h3>            
-            </v-col >
-            <v-col col="10" class="text-end">
-              <v-btn  @click="navigateTo"  class="btn">
-              Ver Discipulos
-            </v-btn>
-            </v-col>
-          </v-row>
-            
-            
-            <!-- <v-card-text>
-                <div class="text-center">
-                  <h2 >¡Discipulos agregados recientemente!</h2>
-                </div>
-              </v-card-text> -->
-          
-          
-              <!-- <v-data-table
-              :headers="headers"
-              :items="disciple_latest"
-              class="elevation-1"
-            /> -->
-              <div class="div_table">
-                <md-table v-model="disciple_latest" :table-header-color="tableHeaderColor"  >
-                  <md-table-row slot="md-table-row" slot-scope="{ item }">
-                    <md-table-cell md-label="Nombre">{{ item.d_nombre }}</md-table-cell>
-                    <md-table-cell md-label="Apellido Paterno">{{ item.d_apellidoPaterno }}</md-table-cell>
-                    <md-table-cell md-label="Dirección">{{ item.d_direccion }}</md-table-cell>
-                    <md-table-cell md-label="Matricula">{{ item.d_matricula }}</md-table-cell>
-                    <md-table-cell md-label="Created_at">{{ item.created_at }}</md-table-cell>
-                  </md-table-row>
-                </md-table>
+      <v-card class="mt-5" elevation="12">
+          <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">¡Discipulos agregados recientemente!</h4>
+                      </v-col>
+                      <v-col cols="auto">
+                        <v-btn  @click="navigateTo"  class="btn">
+                          Ver Discipulos
+                        </v-btn>
+                      </v-col>
+                    </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <md-table v-model="disciple_latest" :table-header-color="tableHeaderColor"  >
+                      <md-table-row slot="md-table-row" slot-scope="{ item }">
+                        <md-table-cell md-label="Nombre">{{ item.d_nombre }}</md-table-cell>
+                        <md-table-cell md-label="Apellido Paterno">{{ item.d_apellidoPaterno }}</md-table-cell>
+                        <md-table-cell md-label="Dirección">{{ item.d_direccion }}</md-table-cell>
+                        <md-table-cell md-label="Matricula">{{ item.d_matricula }}</md-table-cell>
+                        <md-table-cell md-label="Created_at">{{ item.created_at }}</md-table-cell>
+                      </md-table-row>
+                    </md-table>
+                  </md-card-content>
+                </md-card>
               </div>
+            </div>
+          </div>
+        </v-card>
         
-          </v-card>
       
     </div>
 
@@ -159,19 +144,30 @@
           </v-col>
         </v-row>
         <v-card class="mt-5" elevation="12">
-          <v-row class="div_title_card">
-              <v-col col="10">
-                
-              <h3>¡Instructores agregados recientemente!</h3>            
-              </v-col >
-              <v-col col="10" class="text-end">
-                <v-btn  @click="navigateTo"  class="btn">
-                  Ver Instructores
-              </v-btn>
-              </v-col>
-            </v-row>
-
-            <SimpleTable :items="instructor_latest"  />
+          
+            <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">¡Instructores agregados recientemente!</h4>
+                      </v-col>
+                      <v-col cols="auto">
+                        <v-btn @click="navigateTo" class="btn">
+                          Ver Instructores
+                        </v-btn>
+                      </v-col>
+                    </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <SimpleTable :items="instructor_latest" />
+                  </md-card-content>
+                </md-card>
+              </div>
+            </div>
+          </div>
             
         </v-card>
     </div>
@@ -204,43 +200,50 @@
                   <!-- <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p> -->
                 </div>
               </v-card-text>
-                <LineChart :instructores_by_zona="instructores_by_zona"/>
+              <LineChart :instructores_by_zona="instructores_by_zona"/>
             
           </v-card>
           </v-col>
-          <!-- <v-col cols="12" sm="8" md="3" lg="4">
+          
+          <v-col cols="12" sm="8" md="3" lg="4">
             <v-card class="instructor-card" elevation="12">
               <v-card-text>
                 <div class="text-center">
-                  <p class="subheading">¡Cantidad de dicipulos inactivos y activos!</p>
+                  <p>Cantidad de instructores Activos e Inactivos</p>
+                  
                 </div>
               </v-card-text>
-                <BarChart :status_assigned="status_assigned"/>
-            
-          </v-card>
-          </v-col> -->
-          <v-col cols="12" sm="8" md="3" lg="4">
-            <v-card class="instructor-card" elevation="12">
               <BarChart :status_assigned="status_assigned"/>
-              <p>Cantidad de instructores Activos e Inactivos</p>
             </v-card>
           </v-col>
         </v-row>
 
         <v-card class="mt-5" elevation="12">
-          <v-row class="div_title_card">
-              <v-col col="10">
-                
-              <h3>¡Instructores agregados recientemente!</h3>            
-              </v-col >
-              <v-col col="10" class="text-end">
-                <v-btn  @click="navigateTo"  class="btn">
-                  Ver Instructores
-              </v-btn>
-              </v-col>
-            </v-row>
-            
-            <SimpleTable :items="instructor_latest"/>
+          
+            <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">¡Instructores agregados recientemente!</h4>
+                      </v-col>
+                      <v-col cols="auto">
+                        <v-btn @click="navigateTo" class="btn">
+                          Ver Instructores
+                        </v-btn>
+                      </v-col>
+                    </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <SimpleTable :items="instructor_latest" />
+                  </md-card-content>
+                </md-card>
+              </div>
+            </div>
+          </div>
+
         </v-card>
      
     </div>
@@ -254,7 +257,6 @@
               <v-card-text>
                 <div class="text-center">
                   <p class="subheading">¡Cantidad de instructores por campo!</p>
-                  <!-- <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p> -->
                 </div>
               </v-card-text>
                 <LineChart :instructores_by_zona="instructores_by_zona"/>
@@ -266,14 +268,13 @@
               <v-card-text>
                 <div class="text-center">
                   <p class="subheading">¡Cantidad de dicipulos inactivos y activos!</p>
-                  <!-- <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p> -->
                 </div>
               </v-card-text>
                 <BarChart :status_assigned="status_assigned"/>
             
           </v-card>
           </v-col>
-          <v-col cols="12" sm="8" md="3" lg="4">
+          <v-col cols="12" sm="7" md="3" lg="4">
             <!-- <BubbleChart/> -->
             <v-card class="instructor-card" elevation="12">
               <v-row justify="center">
@@ -284,7 +285,7 @@
               </v-row>
               <v-card-text>
                 <div class="text-center">
-                  <h1 class="headline">¡Bienvenido, Pastor!</h1>
+                  <h1 class="headline">¡Bienvenido, Administrador!</h1>
                   <p class="subheading">Explora y disfruta de todas nuestras herramientas educativas.</p>
                 </div>
               </v-card-text>
@@ -294,19 +295,30 @@
         </v-row>
        
         <v-card class="mt-5" elevation="12">
-          <v-row class="div_title_card">
-              <v-col col="10">
-                
-              <h3 class="">¡Instructores agregados recientemente!</h3>            
-              </v-col >
-              <v-col col="10" class="text-end">
-                <v-btn  @click="navigateTo"  class="btn">
-                  Ver Instructores
-              </v-btn>
-              </v-col>
-            </v-row>
-              
-          <SimpleTable :items="instructor_latest" />
+                      
+          <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">¡Instructores agregados recientemente!</h4>
+                      </v-col>
+                      <v-col cols="auto">
+                        <v-btn @click="navigateTo" class="btn">
+                          Ver Instructores
+                        </v-btn>
+                      </v-col>
+                    </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <SimpleTable :items="instructor_latest" />
+                  </md-card-content>
+                </md-card>
+              </div>
+            </div>
+          </div>
         </v-card>
         
       <!-- </v-container> -->
@@ -326,6 +338,8 @@ import LineChart from '../../components/templates/LineChart.vue'
 // import Tables from '../../components/tables/Tables.vue'
 // import ChartCard from '../../components/templates/ChartCard.vue'
 import { Line as LineChartGenerator } from 'vue-chartjs';
+// import OrderedTable from '@/components/tables/Tables.vue'
+
 
 import {
   Chart as ChartJS,
@@ -361,6 +375,7 @@ export default {
       LineChart ,
       // Tables
       // ChartCard
+      // OrderedTable
     },
     props: {
       dataBackgroundColor: {
@@ -564,10 +579,10 @@ export default {
 .div_table{
     padding: 1rem 0 1rem 0;
     margin: -2rem 2rem 0 2rem ; /* Arriba, Derecha, Abajo, Izquierda */
-  }
-  .div_title_card{
-    padding: 1rem 2rem 2rem 2rem;
-    margin: 0 2rem 0 2rem
-  }
+}
+.div_title_card{
+  padding: 1rem 2rem 2rem 2rem;
+  margin: 0 2rem 0 2rem
+}
 
 </style>

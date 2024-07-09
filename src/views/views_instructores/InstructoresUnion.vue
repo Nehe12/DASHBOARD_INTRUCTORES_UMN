@@ -1,14 +1,9 @@
 <template>
-  <v-app>
+  <div>
     
-      <v-snackbar v-model="snackbar" :timeout="timeout" color="success" absolute centered right shaped>
-        {{ snackbarMessage }}
-        <v-btn @click="snackbar = false" icon> </v-btn>
-      </v-snackbar>
       <!-- Filtros -->
       <v-row>
-        <v-col cols="12" md="4">
-          <!-- Contenido para dispositivos medianos y grandes -->
+        <v-col cols="12" sm="4" md="4">      
           <v-row>
             <v-col cols="9">
               <v-select v-model="id_campo" :items="campos" item-value="id_campo" item-text="nombre" label="Campo" dense
@@ -21,8 +16,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col cols="12" md="4">
-          <!-- Contenido para dispositivos medianos y grandes -->
+        <v-col cols="12" sm="4" md="4">
           <v-row>
             <v-col cols="9">
               <v-select v-model="id_distrito" :items="distritos" item-text="nombre" item-value="id_distrito"
@@ -35,7 +29,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col cols="12" md="4">
+        <v-col cols="12" sm="4" md="4">
           <!-- Contenido para dispositivos medianos y grandes -->
           <v-row>
             <v-col cols="9">
@@ -49,92 +43,186 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col cols="12" md="3" lg="2">
+        
+      </v-row>
+      <v-row>
+        <v-col cols="12" sm="4" md="3" lg="2" xl="2">
           <v-btn @click="reset" color="primary">Quitar los Filtros</v-btn>
         </v-col>
-        <v-col cols="12" sm="4" md="4" lg="3" xl="2">
+        <v-col cols="12" sm="4" md="4" lg="2" xl="2">
           <v-btn color="green">Instructores: {{ total }}</v-btn>
         </v-col>
-        <v-col cols="12" sm="2" md="2" lg="1" xl="1">
+        <v-col cols="12" sm="3" md="2" lg="2" xl="2">
           <v-btn @click="getInstructores" color="primary">Recargar <v-icon>mdi-refresh</v-icon>
           </v-btn>
         </v-col>
-        <v-col cols="12" >
-          <v-btn @click="createInstructor()" color="primary">New Instructor <v-icon></v-icon>
+        <v-col cols="12" sm="3" md="2" lg="2" xl="2" >
+          <v-btn @click="createInstructor()" color="primary">Nuevo Instructor <v-icon></v-icon>
           </v-btn>
 
         </v-col>
-        <InstructoresBiblicos ref="instructoresBiblicos"></InstructoresBiblicos>
+        <!-- <InstructoresBiblicos ref="instructoresBiblicos"></InstructoresBiblicos> -->
       </v-row>
-
       <!-- Tablas  -->
-      <!-- <v-container> -->
-        <v-tabs v-model="tab" background-color="transparent" color="blue">
-          <v-tab key="inactivos">Instructores Activos</v-tab>
-          <v-tab key="activos" style="margin-left: 20%;">Instructores Inactivos</v-tab>
-
-          <v-tab-item key="activos">
-            <v-data-table :headers="h_activos" :items="inst_activos" :loading="dataLoading" :dense="false" :search="search"
-              class="custom-datatable" sort-by="nombre" :items-per-page="25" >
-              <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
-              <template v-slot:top>
-                <v-toolbar flat>
-                  <v-toolbar-title>Instructores Activos</v-toolbar-title>
-                  <v-divider
-                    class="mx-2"
-                    inset
-                    vertical
-                  ></v-divider>
-                  <v-spacer></v-spacer>
-                  <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" filled rounded dense
-                    :cols="9"></v-text-field>
-                </v-toolbar>
-              </template>
-              <template v-slot:[`item.apellido`]="{ item }">
-                {{ item.a_paterno }} {{ item.a_materno }}
-              </template>
-              <template v-slot:[`item.show`]="{ item }">
-                <v-btn icon @click="showInstructor(item)">
-                  <v-icon color="green">mdi-eye-outline</v-icon>
-                </v-btn>
-              </template>
-            </v-data-table>
-          </v-tab-item>
-
-          <v-tab-item key="inactivos">
-            <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search2"
-              class="custom-datatable" :items-per-page="25" sort-by="nombre">
-              <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
-              <template v-slot:top>
-                <v-toolbar flat>
-                  <v-toolbar-title>Instructores Inactivos</v-toolbar-title>
-                  <v-divider
-                    class="mx-2"
-                    inset
-                    vertical
-                  ></v-divider>
-                  <v-spacer></v-spacer>
-                  <!-- <v-divider></v-divider> -->
-                  <v-text-field v-model="search2" append-icon="mdi-magnify" label="Search" filled rounded dense
-                  ></v-text-field>
-                </v-toolbar>
-              </template>
-              <template v-slot:[`item.apellido`]="{ item }">
-                {{ item.a_paterno }} {{ item.a_materno }}
-              </template>
-              <template v-slot:[`item.acciones`]="{ item }">
-                <v-switch class="color" v-model="item.status" :label="item.status ? 'Activo' : 'Inactivo'"
-                  @change="cambiarEstado(item)" />
-              </template>
-            </v-data-table>
-          </v-tab-item>
-
-          
-        </v-tabs>
       
-      <!-- <DetallesInstructor :instructor="instructorDetails" ref="detallesInstructor"></DetallesInstructor> -->
-    
-  </v-app>
+      <v-tabs v-model="tab" background-color="transparent" color="blue" class="divider">
+        <v-tab class="margin-tap" key="activos">Instructores Activos</v-tab>
+        <v-tab key="inactivos" >Instructores Inactivos</v-tab>
+        <v-tab key="desactivados" >Instructores Desactivados</v-tab>
+        <!-- <v-tab key="activos" style="margin-left: 20%;">Instructores Inactivos</v-tab> -->
+
+        <v-tab-item key="activos">
+          <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">
+                                        
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">Instructores Activos</h4>  
+                      </v-col>
+                    <v-col cols="auto">
+                      <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" class="white"  rounded dense></v-text-field>
+                    </v-col>
+                  </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <v-snackbar v-model="snackbar2" :timeout="timeout" color="warning"  centered right shaped>
+                      {{ desactivarMessage2 }}
+                      <v-btn @click="snackbar = false" icon> </v-btn>
+                    </v-snackbar>
+                    <v-data-table :headers="h_activos" :items="inst_activos" :loading="dataLoading" :dense="false" :search="search"
+                      class="custom-datatable" sort-by="nombre" :items-per-page="25" >
+                      <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
+                      
+                      <template v-slot:[`item.apellido`]="{ item }">
+                        {{ item.a_paterno }} {{ item.a_materno }}
+                      </template>
+                      <template v-slot:[`item.show`]="{ item }">
+                        <v-btn icon @click="showInstructor(item)">
+                          <v-icon color="green">mdi-eye-outline</v-icon>
+                        </v-btn>
+                      </template>
+                      <template v-slot:[`item.desactivar`]="{ item }">
+                        <v-switch class="color" v-model="item.status" :label="item.status ? 'Activo' : 'Inactivo'"
+                          @change="desactivar(item)" />
+                      </template>
+                    </v-data-table>
+                  </md-card-content>
+                </md-card>
+              </div>
+            </div>
+          </div>
+        </v-tab-item>
+
+        <v-tab-item key="inactivos">
+          <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">             
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">Instructores Inactivos</h4>  
+                      </v-col>
+                    <v-col cols="auto">
+                      <v-text-field v-model="search2" append-icon="mdi-magnify" label="Search" class="white"  rounded dense></v-text-field>
+                    </v-col>
+                  </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <v-snackbar v-model="snackbar" :timeout="timeout" color="deep-purple accent-4"  centered right shaped>
+                      {{ snackbarMessage }}
+                      <v-btn @click="snackbar = false" icon> </v-btn>
+                    </v-snackbar>
+                    <v-snackbar v-model="snackbar3" :timeout="timeout" color="secondary accent-4"  centered right rounded="pill">
+                      {{ deleteMessage }}
+                      <v-btn @click="snackbar = false" icon> </v-btn>
+                    </v-snackbar>
+                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search2"
+                      class="custom-datatable" :items-per-page="25" sort-by="nombre">
+                      <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
+                      
+                      <template v-slot:[`item.apellido`]="{ item }">
+                        {{ item.a_paterno }} {{ item.a_materno }}
+                      </template>
+                      <template v-slot:[`item.acciones`]="{ item }">
+                        <v-col class="accions">
+                          <v-switch class="color" v-model="item.status" :label="item.status ? 'Aceptado' : 'Denegado'"
+                          @change="cambiarEstado(item)" />
+                        </v-col>
+                      </template>
+                      <template v-slot:[`item.eliminar`]="{ item }">
+                        <v-col class="accions">
+                          <v-btn  @click="delete_instructor(item.id_usuario) ">
+                            <v-icon color="red">mdi-delete</v-icon>
+                          </v-btn>
+                        </v-col>
+                      </template>
+                    </v-data-table>
+                  </md-card-content>
+                </md-card>
+              </div>
+            </div>
+          </div>
+          
+        </v-tab-item>
+
+        <v-tab-item key="inactivos">
+          <div class="content">
+            <div class="md-layout">
+              <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
+                <md-card>
+                  <md-card-header data-background-color="green">             
+                    <v-row justify="end">
+                      <v-col>
+                        <h4 class="title">Instructores Inactivos</h4>  
+                      </v-col>
+                    <v-col cols="auto">
+                      <v-text-field v-model="search2" append-icon="mdi-magnify" label="Search" class="white"  rounded dense></v-text-field>
+                    </v-col>
+                  </v-row>  
+                  </md-card-header>
+                  <md-card-content>
+                    <!-- <v-snackbar v-model="snackbar" :timeout="timeout" color="deep-purple accent-4"  centered right shaped>
+                      {{ snackbarMessage }}
+                      <v-btn @click="snackbar = false" icon> </v-btn>
+                    </v-snackbar>
+                    <v-snackbar v-model="snackbar3" :timeout="timeout" color="primary accent-4"  centered right rounded="pill">
+                      {{ deleteMessage }}
+                      <v-btn @click="snackbar = false" icon> </v-btn>
+                    </v-snackbar>
+                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search2"
+                      class="custom-datatable" :items-per-page="25" sort-by="nombre">
+                      <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
+                      
+                      <template v-slot:[`item.apellido`]="{ item }">
+                        {{ item.a_paterno }} {{ item.a_materno }}
+                      </template>
+                      <template v-slot:[`item.acciones`]="{ item }">
+                        <v-col class="accions">
+                          <v-switch class="color" v-model="item.status" :label="item.status ? 'Aceptado' : 'Denegado'"
+                          @change="cambiarEstado(item)" />
+                        </v-col>
+                      </template>
+                      <template v-slot:[`item.eliminar`]="{ item }">
+                        <v-col class="accions">
+                          <v-btn  @click="delete_instructor(item.id_usuario) ">
+                            <v-icon color="red">mdi-delete</v-icon>
+                          </v-btn>
+                        </v-col>
+                      </template>
+                    </v-data-table> -->
+                  </md-card-content>
+                </md-card>
+              </div>
+            </div>
+          </div>
+          
+        </v-tab-item>
+      </v-tabs>
+   </div>
 </template>
 
 
@@ -142,14 +230,15 @@
 import axios from "axios";
 import { getAuthToken } from "@/utils/auth";
 // import DetallesInstructor from "@/views/views_instructores/DetallesInstructores.vue";
- import InstructoresBiblicos from '@/components/InstructoresBiblicos';
+//  import InstructoresBiblicos from '@/components/InstructoresBiblicos';
 export default {
   name: "InstructoresUnion",
   components: {
     // DetallesInstructor,
-     InstructoresBiblicos,
+    //  InstructoresBiblicos,
     //  InstructorDetails
   },
+  
   data() {
     return {
       tab: null,
@@ -162,7 +251,8 @@ export default {
         { text: "Nombre", align: "start", sortable: false, value: "nombre" },
         { text: "Apellidos", value: "apellido" },
         { text: "Matricula", value: "i_matricula" },
-        { text: "Estatus", value: "acciones", sortable: false },
+        { text: "Acciones", value: "acciones", sortable: false },
+        { text: "Eliminar", value: "eliminar", sortable: false },
       ],
       h_activos: [
         // { text: "ID", align: "start", sortable: false, value: "id_usuario" },
@@ -170,13 +260,20 @@ export default {
         { text: "Apellidos", value: "apellido" },
         { text: "Matricula", value: "i_matricula" },
         { text: "Accion", value: "show", sortable: false },
+        { text: "Estado", value: "desactivar", sortable: false },
       ],
       inst_activos: [],
       inst_inactivos: [],
 
+      //Snackbars
       snackbar: false,
       snackbarMessage: '',
       timeout: -1,
+      snackbar2: false,
+      desactivarMessage2: '',
+      snackbar3: false,
+      deleteMessage: '',
+    
 
       total: '',
       dataLoading: false,
@@ -222,15 +319,28 @@ export default {
   methods: {
 
 
-     createInstructor() {
-       this.$refs.instructoresBiblicos.instructoresModal=true;
+    createInstructor() {
+      // nuevo_instructor
+      // this.$router.push({ name: 'NuevoInstructor', params: { id: item.id_usuario } });
+      this.$router.push({ name: 'NuevoInstructor' });
+      //  this.$refs.instructoresBiblicos.instructoresModal=true;
         
-     },
+    },
 
 
     mostrarSnackbar(message) {
       this.snackbarMessage = message;
       this.snackbar = true;
+      this.timeout = 2000;
+    },
+    mostrarSnackbar2(message) {
+      this.desactivarMessage2 = message;
+      this.snackbar2 = true;
+      this.timeout = 2000;
+    },
+    deleteSnackbar(message) {
+      this.deleteMessage = message;
+      this.snackbar3 = true;
       this.timeout = 2000;
     },
     getInstructores() {
@@ -441,17 +551,7 @@ export default {
         })
 
     },
-    /*showInstructor(item) {
-      console.log(item);
-      /*console.log(item.id_usuario);
-      console.log(item.i_matricula);
-      console.log(item.a_paterno);
-      console.log(item.a_materno);
-      // this.instructorDetails = item;
-
-      this.instructorDetails = { ...item };
-      this.$refs.detallesInstructor.showModal = true;
-    }*/
+    
     showInstructor(item) {
       console.log(item.id_usuario);
       /*console.log(item.id_usuario);
@@ -461,6 +561,45 @@ export default {
       // this.instructorDetails = item;
 
      this.$router.push({ name: 'Details Instructor', params: { id: item.id_usuario } });
+    },
+    delete_instructor(id){
+      const token = getAuthToken();
+      axios.delete(`https://ainstructores.adventistasumn.org/api/v1/instructores/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      })
+        .then((response) => {
+          const res = response.data.message;
+          console.log(`Borrar ${id}`);
+          this.deleteSnackbar(res);
+          this.getInstructores();
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+    },
+    desactivar(item){
+      const token = getAuthToken();
+      const formdata = new FormData();
+      formdata.append('status', item.status ? 1 : 2);
+      // newStatus = item.status  ? 1 :0;
+      axios.put(`https://ainstructores.adventistasumn.org/api/v1/changeStatus/${item.id_usuario}`, formdata, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      })
+        .then((response) => {
+          const res = response.data.message;
+          this.mostrarSnackbar2(res);
+          this.getInstructores();
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+      console.log(`Desactivar ${item.id_usuario}`);
     }
 
   },
@@ -496,12 +635,6 @@ export default {
   margin-left: -1.5rem !important;
 }
 
-/* .table-container {
-  max-height: 600px;
-  /* Altura máxima para mostrar el scroll *
-  overflow-y: auto;
-  /* Scroll vertical si es necesario *
-} */
 </style>
 <style scoped>
 .v-stepper {
@@ -591,4 +724,20 @@ export default {
 .v-stepper__step--incomplete .v-stepper__step__step:hover::after {
   color: #4caf50;
 }
+
+.accions{
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.margin-padding {
+   margin: 1.5rem 2rem 0 2rem;
+ 
+} 
+.divider{
+   margin: 1.5rem 0 0 0;
+ 
+} 
+
 </style>

@@ -1,331 +1,331 @@
 <template >
-  <v-dialog v-model="instructoresModal" fullscreen class="form">
-    <!-- <v-container fill-height fluid class="d-flex justify-center align-center"> -->
-      <v-card>
-        <v-card-title class=" header-dialog header-background mb-5">
-        <v-btn color="white" icon @click="closeModal()">
-          <v-icon color="red"> mdi-close</v-icon>
-        </v-btn>
-        <span>Nuevo Instructor</span>
-      </v-card-title> 
-      <v-container fill-height fluid class="justify-center align-center"> 
-    <v-stepper v-model="step" class="form-container">
-      <!-- <div class="form-container"> -->
-      <!-- Sidebar start -->
-      <div class="form-sidebar active">
-              <div class="step">
-                <div class="circle"> 
-                  <v-stepper-step  :complete="step > 1"  step="1"></v-stepper-step>
-                </div>
-                <div class="step-content">
-                  <span>PASO 1</span> <b>PERSONAL</b>
-                  <!-- <v-divider></v-divider> -->
-                </div>
-              </div>
-              <div class="step">
-                <div class="circle"> <v-stepper-step :complete="step > 2" step="2"></v-stepper-step></div>
-                <div class="step-content">
-                  <span>PASO 2</span> <b>CONTACTO</b>
-                  <!-- <v-divider></v-divider> -->
-                </div>
-              </div>
-              <div class="step">
-                <div class="circle"> <v-stepper-step :complete="step > 3" step="3"></v-stepper-step></div>
-                <div class="step-content">
-                  <span>PASO 3</span> <b>DENOMINACIONALES</b>
-                  <!-- <v-divider></v-divider> -->
-                </div>
-              </div>
-              <div class="step">
-                <div class="circle"> <v-stepper-step :complete="step > 4" step="4"></v-stepper-step></div>
-                <div class="step-content">
-                  <span>PASO 4</span> <b>DISCIPULO</b>
-                  
-                </div>
-              </div>
-              <div class="step">
-                <div class="circle"> <v-stepper-step :complete="step > 5" step="5"></v-stepper-step></div>
-                <div class="step-content">
-                  <span>PASO 5</span> <b>FINALIZAR</b>
-                  <!-- <v-divider></v-divider> -->
-                </div>
-              </div>
-      </div>    
-      <!-- Sidebar  end -->
-      <!-- * Step 1 start -->
+  <!-- <v-dialog v-model="instructoresModal" fullscreen class="form"> -->
+      <!-- <v-container fill-height fluid class="d-flex justify-center align-center"> -->
+      <!-- <v-card>
+          <v-card-title class=" header-dialog header-background mb-5">
+          <v-btn color="white" icon @click="closeModal()">
+            <v-icon color="red"> mdi-close</v-icon>
+          </v-btn>
+          <span>Nuevo Instructor</span>
+        </v-card-title>  -->
+        <v-container fill-height fluid class="justify-center align-center"> 
+          <v-stepper v-model="step" class="form-container">
+            <!-- <div class="form-container"> -->
+            <!-- Sidebar start -->
+            <div class="form-sidebar active">
+                    <div class="step">
+                      <div class="circle"> 
+                        <v-stepper-step  :complete="step > 1"  step="1"></v-stepper-step>
+                      </div>
+                      <div class="step-content">
+                        <span>PASO 1</span> <b>PERSONAL</b>
+                        <!-- <v-divider></v-divider> -->
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="circle"> <v-stepper-step :complete="step > 2" step="2"></v-stepper-step></div>
+                      <div class="step-content">
+                        <span>PASO 2</span> <b>CONTACTO</b>
+                        <!-- <v-divider></v-divider> -->
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="circle"> <v-stepper-step :complete="step > 3" step="3"></v-stepper-step></div>
+                      <div class="step-content">
+                        <span>PASO 3</span> <b>DENOMINACIONALES</b>
+                        <!-- <v-divider></v-divider> -->
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="circle"> <v-stepper-step :complete="step > 4" step="4"></v-stepper-step></div>
+                      <div class="step-content">
+                        <span>PASO 4</span> <b>DISCIPULO</b>
+                        
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="circle"> <v-stepper-step :complete="step > 5" step="5"></v-stepper-step></div>
+                      <div class="step-content">
+                        <span>PASO 5</span> <b>FINALIZAR</b>
+                        <!-- <v-divider></v-divider> -->
+                      </div>
+                    </div>
+            </div>    
+            <!-- Sidebar  end -->
+            <!-- * Step 1 start -->
 
-      <v-stepper-items>
-        <div class="stp ">
-        <v-stepper-content step="1" >
-          <!-- <div class="stp step-1"> -->
-            <div class="header">
-              <h1 class="title">Personal</h1>
-              <p class="exp">Datos Personales</p>
-            </div>
-            <v-form @submit.prevent="nextStep">
-              <v-menu
-                ref="menu"
-                  v-model="menu"
-                    :close-on-content-click="false"
-                    :return-value.sync="date"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                    
-                    outlined
-                      >
-                      <template v-slot:activator="{ on, attrs }">
-                        <label>Fecha de Nacimiento</label>
-                        <v-text-field
-                          v-model="date"
-                          prepend-icon="mdi-calendar"
-                          readonly
-                          v-bind="attrs"
-                          v-on="on"
-                        ></v-text-field>
-                      </template>
-                      <v-date-picker
-                        v-model="date"
-                        no-title
-                        scrollable
-                      >
-                        <v-spacer></v-spacer>
-                        <v-btn
-                          text
-                          color="primary"
-                          @click="menu = false"
-                        >
-                          Cancel
-                        </v-btn>
-                        <v-btn
-                          text
-                          color="primary"
-                          @click="$refs.menu.save(date)"
-                        >
-                          OK
-                        </v-btn>
-                      </v-date-picker>
-              </v-menu>
-            <v-select 
-            v-model="sexoSelect"
-            :items="sexo" 
-            item-text="nombre"
-            :rules="selectSexo"
-            label="Sexo" 
-            
-            ></v-select>
-            
-              <v-text-field 
-               v-model="nombre" :rules="nomRules" label="Nombre(s)" maxlength="30"></v-text-field>
-              <v-text-field 
-               v-model="apellidoP" :rules="apellPRules" label="Apellido Paterno" maxlength="30"></v-text-field>
-              <v-text-field 
-                   v-model="apellidoM"  label="Apellido Materno" maxlength="30"></v-text-field>
-              <div class="">
-                <v-btn type="submit" :disabled="!isStep1Complete()" class="next-stp">Siguiente</v-btn>
-              </div>
-            </v-form>
-        </v-stepper-content>
-      </div>
-        <!-- Step 1 end -->
-        <!-- * Step 2 start -->
-        <div class="stp ">
-        <v-stepper-content step="2">
-          <div class="header">
-              <h1 class="title">Contacto</h1>
-              <p class="exp">Ingresa tus datos de Contacto</p>
-            </div>
-          <v-form @submit.prevent="nextStep">
-            <v-text-field 
-              
-               v-model="direccion" :rules="direccionRules" label="Direccion" maxlength="50"></v-text-field>
-            <v-text-field 
-              
-               v-model="email" type="email" label="Email" maxlength="50"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="telefono" type="tel" :rules="telefRules" label="Telefono" maxlength="10"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="colonia" type="text" :rules="coloRules" label="Colonia" maxlength="10"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="cpostal" type="text" :rules="cpostalRules" label="Codigo Postal" maxlength="10"></v-text-field>
-            <div class="boton">
-              <v-btn @click="prevStep" class="prev-stp">Anterior</v-btn>
-              <v-btn type="submit" :disabled="!isStep2Complete()" class="next-stp">Siguiente</v-btn>
-            </div>
-          </v-form>
-        </v-stepper-content>
-      </div>
-        <!-- Step 2 end -->
-        <!-- * Step 3 start -->
-        <div class="stp " >
-        <v-stepper-content step="3">
-          <div class="header">
-              <h1 class="title">Denominacionales</h1>
-              <p class="exp">Elige tus datos Denominacionales</p>
-            </div>
-          <v-form @submit.prevent="nextStep">
-            <label for="id_campo">Campo</label>
-            <v-select 
-            v-model="id_campo"
-            :items="campos" 
-            item-value="id_campo"
-            item-text="nombre"
-            :rules="selectC"
-            label="Seleccione un Campo" 
-            name:="campoID"
-            
-              
-            ></v-select>
-            <!--  -->
-            <label for="id_distrito">Distrito</label>
-            <v-select 
-            v-model="id_distrito" 
-            :items="distritos" 
-            item-text="nombre"
-            item-value="id_distrito"
-            :rules="selectD"
-            label="Seleccione un Distrito"
-            
-            
-             ></v-select>
-            <!--  -->
-            <label for="id_iglesia">Iglesia</label>
-            <v-select
-            v-model="selectOptionI" 
-            :items="iglesias"
-            item-value="id_iglesia"
-            item-text="nombre" 
-            :rules="selectI"
-            label="Seleccione un Iglesia"
-            
-            
-             ></v-select>
-            <!--  -->
-            <div class="boton">
-            <v-btn @click="prevStep" class="prev-stp">Anterior</v-btn>
-            <v-btn type="submit" :disabled="!isStep3Complete()"  class="next-stp">Siguiente</v-btn>
-            </div>
-          </v-form>
-        </v-stepper-content>
-        </div>
-        <!-- Step 3 end -->
-        <!-- * Step 4 start -->
-        <div class="stp ">
-          <v-stepper-content step="4">
-          <div class="header">
-              <h1 class="title">Discipulo</h1>
-              <p class="exp">Datos del Discipulo</p>
-            </div>
-          <v-form @submit.prevent="nextStep">   
-            <v-menu
-                ref="menu2"
-                  v-model="menu2"
-                    :close-on-content-click="false"
-                    :return-value.sync="d_fechaNacimiento"
-                    transition="scale-transition"
-                     offset-y
-                      min-width="auto"
-                      
-                      
-                      >
-                      <template v-slot:activator="{ on, attrs }">
-                        <v-text-field
-                          v-model="d_fechaNacimiento"
-                          prepend-icon="mdi-calendar"
-                          readonly
-                          label="Fecha de Nacimiento"
-                          v-bind="attrs"
-                          v-on="on"
+            <v-stepper-items>
+              <div class="stp ">
+              <v-stepper-content step="1" >
+                <!-- <div class="stp step-1"> -->
+                  <div class="header">
+                    <h1 class="title">Personal</h1>
+                    <p class="exp">Datos Personales</p>
+                  </div>
+                  <v-form @submit.prevent="nextStep">
+                    <v-menu
+                      ref="menu"
+                        v-model="menu"
+                          :close-on-content-click="false"
+                          :return-value.sync="date"
+                          transition="scale-transition"
+                          offset-y
+                          min-width="auto"
                           
-                        ></v-text-field>
-                      </template>
-                      <v-date-picker
-                        v-model="d_fechaNacimiento"
-                        no-title
-                        scrollable
-                      >
-                        <v-spacer></v-spacer>
-                        <v-btn
-                          text
-                          color="primary"
-                          @click="menu2 = false"
-                        >
-                          Cancel
-                        </v-btn>
-                        <v-btn
-                          text
-                          color="primary"
-                          @click="$refs.menu2.save(d_fechaNacimiento)"
-                        >
-                          OK
-                        </v-btn>
-                      </v-date-picker>
-            </v-menu>     
-            <v-text-field 
+                          outlined
+                            >
+                            <template v-slot:activator="{ on, attrs }">
+                              <label>Fecha de Nacimiento</label>
+                              <v-text-field
+                                v-model="date"
+                                prepend-icon="mdi-calendar"
+                                readonly
+                                v-bind="attrs"
+                                v-on="on"
+                              ></v-text-field>
+                            </template>
+                            <v-date-picker
+                              v-model="date"
+                              no-title
+                              scrollable
+                            >
+                              <v-spacer></v-spacer>
+                              <v-btn
+                                text
+                                color="primary"
+                                @click="menu = false"
+                              >
+                                Cancel
+                              </v-btn>
+                              <v-btn
+                                text
+                                color="primary"
+                                @click="$refs.menu.save(date)"
+                              >
+                                OK
+                              </v-btn>
+                            </v-date-picker>
+                    </v-menu>
+                  <v-select 
+                  v-model="sexoSelect"
+                  :items="sexo" 
+                  item-text="nombre"
+                  :rules="selectSexo"
+                  label="Sexo" 
                   
-                   v-model="d_phone" type="tel" :pattern="/[0-9]/" :rules="d_phoneRules" label="Telefono" maxlength="20"></v-text-field>
-            <v-text-field 
+                  ></v-select>
                   
-                   v-model="d_nombre" :rules="d_nombreRules" label="Nombre" maxlength="30"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="d_apellidoPaterno" :rules="d_apellidoPRules" label="Apellido Paterno" maxlength="30"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="d_apellidoMaterno" label="Apellido Materno" maxlength="30"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="d_direccion" :rules="d_direccionRules" label="Direccion" maxlength="50"></v-text-field>
-            <v-text-field 
-                  
-                   v-model="d_email" type="email"  label="Correo Electronico" maxlength="30"></v-text-field>
-            <v-select 
-            v-model="d_sexo"
-            :items="sexo_d" 
-            item-text="nombre"
-            :rules="d_sexoRules"
-            label="Sexo" 
-            
-
-            ></v-select>
-           <div class="boton">
-            <v-btn @click="prevStep" class="prev-stp">Anterior</v-btn>
-            <v-btn type="submit" :disabled="!isStep4Complete()" @click="submitForm()" class="next-stp">Enviar</v-btn>
-           </div>
-          </v-form>
-        </v-stepper-content>
-        </div>
-        <!-- Step 4 end -->
-        <!-- Step 5 start -->
-       
-        <v-stepper-content step="5" class="stp step-5">
-            <img src="../assets/images/IWG-Spanish-blue.png" alt="" />
-            <div class="header">
-              <h1 class="title"> {{textRegistro}} <br>
-                {{msgmatricula}} {{matricula}}
-              </h1>Gracias por Registrarte
-              <p class="exp">
-                Tu usuario y contraseña es la matricula
-              </p>
+                    <v-text-field 
+                    v-model="nombre" :rules="nomRules" label="Nombre(s)" maxlength="30"></v-text-field>
+                    <v-text-field 
+                    v-model="apellidoP" :rules="apellPRules" label="Apellido Paterno" maxlength="30"></v-text-field>
+                    <v-text-field 
+                        v-model="apellidoM"  label="Apellido Materno" maxlength="30"></v-text-field>
+                    <div class="">
+                      <v-btn type="submit" :disabled="!isStep1Complete()" class="next-stp">Siguiente</v-btn>
+                    </div>
+                  </v-form>
+              </v-stepper-content>
             </div>
-            <input
-              type="button"
-              class="next-stp"
-              @click="closeModal"
-              value="Cerrar"
-              name="boton"
-            />
+              <!-- Step 1 end -->
+              <!-- * Step 2 start -->
+              <div class="stp ">
+              <v-stepper-content step="2">
+                <div class="header">
+                    <h1 class="title">Contacto</h1>
+                    <p class="exp">Ingresa tus datos de Contacto</p>
+                  </div>
+                <v-form @submit.prevent="nextStep">
+                  <v-text-field 
+                    
+                    v-model="direccion" :rules="direccionRules" label="Direccion" maxlength="50"></v-text-field>
+                  <v-text-field 
+                    
+                    v-model="email" type="email" label="Email" maxlength="50"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="telefono" type="tel" :rules="telefRules" label="Telefono" maxlength="10"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="colonia" type="text" :rules="coloRules" label="Colonia" maxlength="10"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="cpostal" type="text" :rules="cpostalRules" label="Codigo Postal" maxlength="10"></v-text-field>
+                  <div class="boton">
+                    <v-btn @click="prevStep" class="prev-stp">Anterior</v-btn>
+                    <v-btn type="submit" :disabled="!isStep2Complete()" class="next-stp">Siguiente</v-btn>
+                  </div>
+                </v-form>
+              </v-stepper-content>
+            </div>
+              <!-- Step 2 end -->
+              <!-- * Step 3 start -->
+              <div class="stp " >
+              <v-stepper-content step="3">
+                <div class="header">
+                    <h1 class="title">Denominacionales</h1>
+                    <p class="exp">Elige tus datos Denominacionales</p>
+                  </div>
+                <v-form @submit.prevent="nextStep">
+                  <label for="id_campo">Campo</label>
+                  <v-select 
+                  v-model="id_campo"
+                  :items="campos" 
+                  item-value="id_campo"
+                  item-text="nombre"
+                  :rules="selectC"
+                  label="Seleccione un Campo" 
+                  name:="campoID"
+                  
+                    
+                  ></v-select>
+                  <!--  -->
+                  <label for="id_distrito">Distrito</label>
+                  <v-select 
+                  v-model="id_distrito" 
+                  :items="distritos" 
+                  item-text="nombre"
+                  item-value="id_distrito"
+                  :rules="selectD"
+                  label="Seleccione un Distrito"
+                  
+                  
+                  ></v-select>
+                  <!--  -->
+                  <label for="id_iglesia">Iglesia</label>
+                  <v-select
+                  v-model="selectOptionI" 
+                  :items="iglesias"
+                  item-value="id_iglesia"
+                  item-text="nombre" 
+                  :rules="selectI"
+                  label="Seleccione un Iglesia"
+                  
+                  
+                  ></v-select>
+                  <!--  -->
+                  <div class="boton">
+                  <v-btn @click="prevStep" class="prev-stp">Anterior</v-btn>
+                  <v-btn type="submit" :disabled="!isStep3Complete()"  class="next-stp">Siguiente</v-btn>
+                  </div>
+                </v-form>
+              </v-stepper-content>
+              </div>
+              <!-- Step 3 end -->
+              <!-- * Step 4 start -->
+              <div class="stp ">
+                <v-stepper-content step="4">
+                <div class="header">
+                    <h1 class="title">Discipulo</h1>
+                    <p class="exp">Datos del Discipulo</p>
+                  </div>
+                <v-form @submit.prevent="nextStep">   
+                  <v-menu
+                      ref="menu2"
+                        v-model="menu2"
+                          :close-on-content-click="false"
+                          :return-value.sync="d_fechaNacimiento"
+                          transition="scale-transition"
+                          offset-y
+                            min-width="auto"
+                            
+                            
+                            >
+                            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                                v-model="d_fechaNacimiento"
+                                prepend-icon="mdi-calendar"
+                                readonly
+                                label="Fecha de Nacimiento"
+                                v-bind="attrs"
+                                v-on="on"
+                                
+                              ></v-text-field>
+                            </template>
+                            <v-date-picker
+                              v-model="d_fechaNacimiento"
+                              no-title
+                              scrollable
+                            >
+                              <v-spacer></v-spacer>
+                              <v-btn
+                                text
+                                color="primary"
+                                @click="menu2 = false"
+                              >
+                                Cancel
+                              </v-btn>
+                              <v-btn
+                                text
+                                color="primary"
+                                @click="$refs.menu2.save(d_fechaNacimiento)"
+                              >
+                                OK
+                              </v-btn>
+                            </v-date-picker>
+                  </v-menu>     
+                  <v-text-field 
+                        
+                        v-model="d_phone" type="tel" :pattern="/[0-9]/" :rules="d_phoneRules" label="Telefono" maxlength="20"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="d_nombre" :rules="d_nombreRules" label="Nombre" maxlength="30"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="d_apellidoPaterno" :rules="d_apellidoPRules" label="Apellido Paterno" maxlength="30"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="d_apellidoMaterno" label="Apellido Materno" maxlength="30"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="d_direccion" :rules="d_direccionRules" label="Direccion" maxlength="50"></v-text-field>
+                  <v-text-field 
+                        
+                        v-model="d_email" type="email"  label="Correo Electronico" maxlength="30"></v-text-field>
+                  <v-select 
+                  v-model="d_sexo"
+                  :items="sexo_d" 
+                  item-text="nombre"
+                  :rules="d_sexoRules"
+                  label="Sexo" 
+                  
+
+                  ></v-select>
+                <div class="boton">
+                  <v-btn @click="prevStep" class="prev-stp">Anterior</v-btn>
+                  <v-btn type="submit" :disabled="!isStep4Complete()" @click="submitForm()" class="next-stp">Enviar</v-btn>
+                </div>
+                </v-form>
+              </v-stepper-content>
+              </div>
+              <!-- Step 4 end -->
+              <!-- Step 5 start -->
             
-        </v-stepper-content>
-      </v-stepper-items>
-    </v-stepper>
-  </v-container>
-  <!-- </v-container> -->
-</v-card>
-  </v-dialog>
+              <v-stepper-content step="5" class="stp step-5">
+                  <img src="../assets/images/IWG-Spanish-blue.png" alt="" />
+                  <div class="header">
+                    <h1 class="title"> {{textRegistro}} <br>
+                      {{msgmatricula}} {{matricula}}
+                    </h1>Gracias por Registrarte
+                    <p class="exp">
+                      Tu usuario y contraseña es la matricula
+                    </p>
+                  </div>
+                  <input
+                    type="button"
+                    class="next-stp"
+                    @click="closeModal"
+                    value="Cerrar"
+                    name="boton"
+                  />
+                  
+              </v-stepper-content>
+            </v-stepper-items>
+          </v-stepper>
+        </v-container>
+          <!-- </v-container> -->
+      <!-- </v-card> -->
+  <!-- </v-dialog> -->
 </template>
 
 <script>
@@ -531,6 +531,7 @@ guardarInstructor() {
     this.matricula = res.data.matricula;
     this.textRegistro = res.data.msg;
     this.msgmatricula = res.data.msgmatricula;
+    // this.$router.push({ name: 'Unión'});
     console.log(this.textRegistro);
   })
   .catch(err => {

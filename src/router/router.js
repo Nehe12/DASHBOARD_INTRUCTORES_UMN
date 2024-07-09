@@ -118,6 +118,19 @@
                         }
                     }
                 },
+                {
+                    path :'nuevo_instructor',
+                    name:'NuevoInstructor',
+                    icon:'mdi-home-city-outline',
+                    component:()=>import('@/components/InstructoresBiblicos.vue'),
+                    beforeEnter:(to,from,next)=>{
+                        if(isAuthenticated() ){
+                            next()
+                        }else {
+                        next('/')
+                        }
+                    }
+                },
             
                 {
                     path:'discipulos',

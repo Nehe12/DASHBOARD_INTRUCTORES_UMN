@@ -1,9 +1,9 @@
 <template>
-    <Bar :data="chartData" :chart-options="chartOptions"  :key="componentKey" 
+    <Bar :data="chartData" :chart-options="chartOptions"  :key="componentKey" data-background-color="green"
     :width="width"
     :height="height"
     />
-  </template>
+</template>
 
   <script >
   import { Bar } from 'vue-chartjs';
@@ -39,6 +39,18 @@
             type: Number,
             default: 150
         },
+        cssClasses: {
+            default: '',
+            type: String
+        },
+        styles: {
+            type: Object,
+            default: () => {}
+        },
+        plugins: {
+            type: Array,
+            default: () => []
+        }
         
     },
     watch: {
