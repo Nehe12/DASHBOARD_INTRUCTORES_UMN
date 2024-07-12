@@ -28,16 +28,7 @@
           <md-button @click="getInstructores" color="primary" class="md-raised md-success">Recargar</md-button>
           <md-button @click="generate_report" color="primary" class="md-raised md-success  text-right">Generar Reporte</md-button>
         </div>
-        <v-col >
-          <!-- <v-btn @click="reset" color="primary">Quitar los Filtros</v-btn> -->
-        </v-col>
-        <v-col >
-          <!-- <v-btn color="green">Instructores: {{ total }}</v-btn> -->
-        </v-col>
-        <v-col >
-          <!-- <v-btn @click="getInstructores" color="primary">Recargar <v-icon>mdi-refresh</v-icon>
-          </v-btn> -->
-        </v-col>
+        
       </v-row>
       <!-- Tablas -->
         <v-tabs v-model="tab" background-color="transparent" color="warning darken-1" rounded >
