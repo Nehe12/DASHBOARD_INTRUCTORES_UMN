@@ -1,4 +1,5 @@
 <template>  
+<div class="spacer">
     <div v-if="userRol == 1">
       <div class="content">
         <v-row >
@@ -323,12 +324,13 @@
         
       <!-- </v-container> -->
     </div>
-<!-- d -->
+    <!-- d -->
     <!-- Contenido específico para otros roles -->
     <div v-else-if="userRol == ''">
       <p>No tienes un rol específico o tu rol no coincide con los roles conocidos.</p>
     </div>
   <!-- </div> -->
+</div>
 </template>
 <script>
 import BarChart from '../../components/templates/BarChar.vue'
@@ -584,5 +586,7 @@ export default {
   padding: 1rem 2rem 2rem 2rem;
   margin: 0 2rem 0 2rem
 }
-
+.spacer{
+  padding: 4rem 0rem 1rem ;
+}
 </style>

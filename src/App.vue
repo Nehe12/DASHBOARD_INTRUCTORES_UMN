@@ -1,7 +1,9 @@
 <template>
-  <v-main fluid>
-    <router-view></router-view>
-  </v-main>
+  <!-- <v-main> -->
+    <div >
+      <router-view></router-view>
+    </div>
+  <!-- </v-main> -->
 </template>
 <!-- <script>
 
@@ -15,3 +17,8 @@ export default {
   }),
 };
 </script> -->
+<style>
+.spacer{
+  padding: 1.5rem 0rem 0rem ;
+}
+</style>

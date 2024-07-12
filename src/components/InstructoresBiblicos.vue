@@ -1,14 +1,9 @@
 <template >
-  <!-- <v-dialog v-model="instructoresModal" fullscreen class="form"> -->
+  
       <!-- <v-container fill-height fluid class="d-flex justify-center align-center"> -->
-      <!-- <v-card>
-          <v-card-title class=" header-dialog header-background mb-5">
-          <v-btn color="white" icon @click="closeModal()">
-            <v-icon color="red"> mdi-close</v-icon>
-          </v-btn>
-          <span>Nuevo Instructor</span>
-        </v-card-title>  -->
-        <v-container fill-height fluid class="justify-center align-center"> 
+      
+        <div class="d-flex justify-center align-center spacer"> 
+          
           <v-stepper v-model="step" class="form-container">
             <!-- <div class="form-container"> -->
             <!-- Sidebar start -->
@@ -120,8 +115,10 @@
                     <v-text-field 
                     v-model="apellidoP" :rules="apellPRules" label="Apellido Paterno" maxlength="30"></v-text-field>
                     <v-text-field 
-                        v-model="apellidoM"  label="Apellido Materno" maxlength="30"></v-text-field>
+                    v-model="apellidoM"  label="Apellido Materno" maxlength="30"></v-text-field>
+
                     <div class="">
+                        <md-button @click="back"  class="md-raised md-success ">Atras</md-button>
                       <v-btn type="submit" :disabled="!isStep1Complete()" class="next-stp">Siguiente</v-btn>
                     </div>
                   </v-form>
@@ -322,10 +319,10 @@
               </v-stepper-content>
             </v-stepper-items>
           </v-stepper>
-        </v-container>
+        </div>
           <!-- </v-container> -->
       <!-- </v-card> -->
-  <!-- </v-dialog> -->
+  
 </template>
 
 <script>
@@ -572,6 +569,9 @@ getIglesiasByDistrito(){
 },
 closeModal(){
   this.instructoresModal = false;
+},
+back(){
+  this.$router.push('/inicio/instructores_union');
 }
 
 },
@@ -1136,5 +1136,10 @@ padding: 0 16px;
 }
 .theme--ligth .v-btn.v.btn--hasbg{
 background-color: var(--Marine-blue);
+}
+</style>
+<style>
+.spacer{
+  padding: 4rem 0rem 1rem ;
 }
 </style>

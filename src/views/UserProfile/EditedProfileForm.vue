@@ -80,6 +80,7 @@
             </md-field>
           </div> -->
           <div class="md-layout-item md-size-100 text-right">
+            <md-button @click="back" class="md-raised md-success">Atras</md-button>
             <md-button @click="update_instructor" class="md-raised md-success">Actualizar Perfil</md-button>
           </div>
         </div>
@@ -88,7 +89,7 @@
   </form>
 </template>
 <script>
-import { getAuthToken } from '@/utils/auth';
+import { getAuthToken,getUserRole } from '@/utils/auth';
 import { EventBus } from '@/main';
 import axios from 'axios';
 export default {
@@ -205,6 +206,23 @@ export default {
       this.snackbar_instructor = true;
       this.timeout = 2500;
     },
+    back(){
+      const role = getUserRole();
+          switch(role){
+                case "1":
+                  this.$router.push('/inicio/discipulos');
+                break;
+                case "2":
+                  this.$router.push('/inicio/instructores_distrito');
+                break;
+                case "3":
+                  this.$router.push('/inicio/instructores_asociacion');
+                break;
+                case "4":
+                  this.$router.push('/inicio/instructores_union');
+                break;
+            }
+    }
     
 
   }

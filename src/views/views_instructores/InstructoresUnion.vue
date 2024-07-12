@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="spacer" >
     
       <!-- Filtros -->
       <v-row>
@@ -43,29 +43,42 @@
             </v-col>
           </v-row>
         </v-col>
-        
       </v-row>
       <v-row>
-        <v-col cols="12" sm="4" md="3" lg="2" xl="2">
+        
+        <div class=" md-layout-item md-size-100 text-right">
+            
+        </div>
+        
+        <div class="md-layout-item md-size-100">
+          <md-button @click="back" color="primary" class="md-raised md-success">Atras</md-button>
+          <md-button @click="reset" color="primary" class="md-raised md-success">Quitar los Filtros</md-button>
+          <md-button color="primary" class="md-raised md-success color-btn">Instructores: {{ total }}</md-button>
+          <md-button @click="getInstructores" color="primary" class="md-raised md-success">Recargar</md-button>
+          <md-button @click="createInstructor()" color="primary" class="md-raised md-success">Nuevo Instructor</md-button>
+          <md-button @click="generate_report" color="primary" class="md-raised md-success  text-right">Generar Reporte</md-button>
+        </div>
+        
+        <!-- <v-col cols="12" sm="4" md="3" lg="2" xl="2">
           <v-btn @click="reset" color="primary">Quitar los Filtros</v-btn>
-        </v-col>
-        <v-col cols="12" sm="4" md="4" lg="2" xl="2">
+        </v-col> -->
+        <!-- <v-col cols="12" sm="4" md="4" lg="2" xl="2">
           <v-btn color="green">Instructores: {{ total }}</v-btn>
-        </v-col>
-        <v-col cols="12" sm="3" md="2" lg="2" xl="2">
+        </v-col> -->
+        <!-- <v-col cols="12" sm="3" md="2" lg="2" xl="2">
           <v-btn @click="getInstructores" color="primary">Recargar <v-icon>mdi-refresh</v-icon>
           </v-btn>
-        </v-col>
-        <v-col cols="12" sm="3" md="2" lg="2" xl="2" >
+        </v-col> -->
+        <!-- <v-col cols="12" sm="3" md="2" lg="2" xl="2" >
           <v-btn @click="createInstructor()" color="primary">Nuevo Instructor <v-icon></v-icon>
           </v-btn>
 
-        </v-col>
+        </v-col> -->
         <!-- <InstructoresBiblicos ref="instructoresBiblicos"></InstructoresBiblicos> -->
       </v-row>
       <!-- Tablas  -->
       
-      <v-tabs v-model="tab" background-color="transparent" color="blue" class="divider">
+      <v-tabs v-model="tab" background-color="transparent" color="warning darken-1" rounded  class="divider">
         <v-tab class="margin-tap" key="activos">Instructores Activos</v-tab>
         <v-tab key="inactivos" >Instructores Inactivos</v-tab>
         <v-tab key="desactivados" >Instructores Desactivados</v-tab>
@@ -132,6 +145,7 @@
                   </v-row>  
                   </md-card-header>
                   <md-card-content>
+
                     <v-snackbar v-model="snackbar" :timeout="timeout" color="deep-purple accent-4"  centered right shaped>
                       {{ snackbarMessage }}
                       <v-btn @click="snackbar = false" icon> </v-btn>
@@ -140,22 +154,23 @@
                       {{ deleteMessage }}
                       <v-btn @click="snackbar = false" icon> </v-btn>
                     </v-snackbar>
-                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search2"
+
+                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search3"
                       class="custom-datatable" :items-per-page="25" sort-by="nombre">
-                      <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
                       
+                      <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
                       <template v-slot:[`item.apellido`]="{ item }">
                         {{ item.a_paterno }} {{ item.a_materno }}
                       </template>
                       <template v-slot:[`item.acciones`]="{ item }">
                         <v-col class="accions">
                           <v-switch class="color" v-model="item.status" :label="item.status ? 'Aceptado' : 'Denegado'"
-                          @change="cambiarEstado(item)" />
+                          @change="aceptar(item)" />
                         </v-col>
                       </template>
                       <template v-slot:[`item.eliminar`]="{ item }">
                         <v-col class="accions">
-                          <v-btn  @click="delete_instructor(item.id_usuario) ">
+                          <v-btn  @click="delete_item(item.id_usuario) ">
                             <v-icon color="red">mdi-delete</v-icon>
                           </v-btn>
                         </v-col>
@@ -166,10 +181,22 @@
               </div>
             </div>
           </div>
-          
+          <v-dialog v-model="deleteDialog" max-width="500px">
+            <v-card>
+              <v-card-title class="headline">Confirmación</v-card-title>
+              <v-card-text>
+                ¿Estás seguro de que deseas eliminar este instructor?
+              </v-card-text>
+              <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="green darken-1" text @click="delete_instructor">Aceptar</v-btn>
+                <v-btn color="red darken-1" text @click="deleteDialog = false">Cancelar</v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
         </v-tab-item>
 
-        <v-tab-item key="inactivos">
+        <v-tab-item key="desactivados">
           <div class="content">
             <div class="md-layout">
               <div class="md-layout-item md-medium-size-100 md-xsmall-size-100 md-size-100">
@@ -177,23 +204,23 @@
                   <md-card-header data-background-color="green">             
                     <v-row justify="end">
                       <v-col>
-                        <h4 class="title">Instructores Inactivos</h4>  
+                        <h4 class="title">Instructores Desactivados</h4>  
                       </v-col>
                     <v-col cols="auto">
-                      <v-text-field v-model="search2" append-icon="mdi-magnify" label="Search" class="white"  rounded dense></v-text-field>
+                      <v-text-field v-model="search3" append-icon="mdi-magnify" label="Search" class="white"  rounded dense></v-text-field>
                     </v-col>
                   </v-row>  
                   </md-card-header>
                   <md-card-content>
-                    <!-- <v-snackbar v-model="snackbar" :timeout="timeout" color="deep-purple accent-4"  centered right shaped>
+                     <v-snackbar v-model="snackbar" :timeout="timeout" color="deep-purple accent-4"  centered right shaped>
                       {{ snackbarMessage }}
                       <v-btn @click="snackbar = false" icon> </v-btn>
                     </v-snackbar>
-                    <v-snackbar v-model="snackbar3" :timeout="timeout" color="primary accent-4"  centered right rounded="pill">
+                    <!--<v-snackbar v-model="snackbar3" :timeout="timeout" color="primary accent-4"  centered right rounded="pill">
                       {{ deleteMessage }}
                       <v-btn @click="snackbar = false" icon> </v-btn>
-                    </v-snackbar>
-                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search2"
+                    </v-snackbar> -->
+                    <v-data-table :headers="h_desactivados" :items="inst_desactivados" :loading="dataLoading" :search="search2"
                       class="custom-datatable" :items-per-page="25" sort-by="nombre">
                       <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
                       
@@ -202,18 +229,11 @@
                       </template>
                       <template v-slot:[`item.acciones`]="{ item }">
                         <v-col class="accions">
-                          <v-switch class="color" v-model="item.status" :label="item.status ? 'Aceptado' : 'Denegado'"
-                          @change="cambiarEstado(item)" />
+                          <v-switch class="color" v-model="item.status" :label="item.status ? 'Desactivado' : 'Activado'"
+                          @change="activar(item)" />
                         </v-col>
                       </template>
-                      <template v-slot:[`item.eliminar`]="{ item }">
-                        <v-col class="accions">
-                          <v-btn  @click="delete_instructor(item.id_usuario) ">
-                            <v-icon color="red">mdi-delete</v-icon>
-                          </v-btn>
-                        </v-col>
-                      </template>
-                    </v-data-table> -->
+                    </v-data-table> 
                   </md-card-content>
                 </md-card>
               </div>
@@ -229,6 +249,8 @@
 <script>
 import axios from "axios";
 import { getAuthToken } from "@/utils/auth";
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
 // import DetallesInstructor from "@/views/views_instructores/DetallesInstructores.vue";
 //  import InstructoresBiblicos from '@/components/InstructoresBiblicos';
 export default {
@@ -244,6 +266,7 @@ export default {
       tab: null,
       search: '',
       search2: '',
+      search3:'',
       dialog: false,
       createModal: false,
       h_inactivos: [
@@ -262,8 +285,20 @@ export default {
         { text: "Accion", value: "show", sortable: false },
         { text: "Estado", value: "desactivar", sortable: false },
       ],
+
+      h_desactivados: [
+        // { text: "ID", align: "start", sortable: false, value: "id_usuario" },
+        { text: "Nombre", align: "start", sortable: false, value: "nombre" },
+        { text: "Apellidos", value: "apellido" },
+        { text: "Matricula", value: "i_matricula" },
+        { text: "Estatus", value: "status" },
+        { text: "Acciones", value: "acciones", sortable: false },
+        
+      ],
+
       inst_activos: [],
       inst_inactivos: [],
+      inst_desactivados: [],
 
       //Snackbars
       snackbar: false,
@@ -285,6 +320,10 @@ export default {
       id_distrito: null,
       id_iglesia: null,
       instructorDetails: {},
+
+      deleteDialog: false,
+      instructor_to_delete: null,
+
     };
   },
 
@@ -295,6 +334,7 @@ export default {
     this.dataLoading = true;
   },
   watch: {
+
     id_campo(newVal) {
       if (newVal !== null) {
         this.getDistritoByCampo();
@@ -317,8 +357,7 @@ export default {
     }
   },
   methods: {
-
-
+    
     createInstructor() {
       // nuevo_instructor
       // this.$router.push({ name: 'NuevoInstructor', params: { id: item.id_usuario } });
@@ -327,6 +366,9 @@ export default {
         
     },
 
+    get_status_label(status) {
+      return status === 2 ? 'Desactivado' : 'Activado';
+    },
 
     mostrarSnackbar(message) {
       this.snackbarMessage = message;
@@ -358,6 +400,7 @@ export default {
           this.inst_activos = Object.values(response.data.instructoresActivos);
           this.inst_inactivos = Object.values(response.data.instructoresInactivos);
           this.total = response.data.totalInstructores;
+          this.inst_desactivados = Object.values(response.data.instructores_desactivados);
           /*console.log(this.inst_activos);
           console.log(this.inst_inactivos);
           console.log(this.total);*/
@@ -425,10 +468,12 @@ export default {
           console.log(response);
           var tempInstActivos = Object.values(response.data.instructores_activos);
           var tempInstInactivos = Object.values(response.data.instructores_inactivos);
+          var temp_inst_desactivados = Object.values(response.data.instructores_desactivados);
           var tempTotal = response.data.total;
 
           this.inst_activos = tempInstActivos;
           this.inst_inactivos = tempInstInactivos;
+          this.inst_desactivados = temp_inst_desactivados;
           this.total = tempTotal;
           /*console.log(this.inst_activos);
           console.log(this.inst_inactivos);
@@ -453,10 +498,12 @@ export default {
         .then((response) => {
           var tempInstActivos = Object.values(response.data.instructores_activos);
           var tempInstInactivos = Object.values(response.data.instructores_inactivos);
+          var temp_inst_desactivados = Object.values(response.data.instructores_desactivados);
           var tempTotal = response.data.total;
 
           this.inst_activos = tempInstActivos;
           this.inst_inactivos = tempInstInactivos;
+          this.inst_desactivados = temp_inst_desactivados;
           this.total = tempTotal;
 
         })
@@ -469,8 +516,7 @@ export default {
     },
     getInstrByIglesia() {
       const token = getAuthToken();
-      axios
-        .get(`https://ainstructores.adventistasumn.org/api/v1/instructorByIglesia?id_iglesia=${this.id_iglesia}`, {
+      axios.get(`https://ainstructores.adventistasumn.org/api/v1/instructorByIglesia?id_iglesia=${this.id_iglesia}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -478,10 +524,12 @@ export default {
         .then((response) => {
           var tempInstActivos = Object.values(response.data.instructores_activos);
           var tempInstInactivos = Object.values(response.data.instructores_inactivos);
+          var temp_inst_desactivados = Object.values(response.data.instructores_desactivados);
           var tempTotal = response.data.total;
 
           this.inst_activos = tempInstActivos;
           this.inst_inactivos = tempInstInactivos;
+          this.inst_desactivados = temp_inst_desactivados;
           this.total = tempTotal;
           /* console.log(this.inst_activos);
            console.log(this.inst_inactivos);
@@ -530,7 +578,7 @@ export default {
         // Agrega más casos para otros filtros si es necesario
       }
     },
-    cambiarEstado(item) {
+    aceptar(item) {
       const token = getAuthToken();
       const formdata = new FormData();
       formdata.append('status', item.status ? 1 : 0);
@@ -562,24 +610,32 @@ export default {
 
      this.$router.push({ name: 'Details Instructor', params: { id: item.id_usuario } });
     },
-    delete_instructor(id){
+    delete_item(id){
+      this.instructor_to_delete = id;
+      this.deleteDialog = true;
+    },
+    delete_instructor(){
+      console.log("Id " + this.instructor_to_delete);
+      this.deleteDialog = false;
       const token = getAuthToken();
-      axios.delete(`https://ainstructores.adventistasumn.org/api/v1/instructores/${id}`, {
+      axios.delete(`https://ainstructores.adventistasumn.org/api/v1/instructores/${this.instructor_to_delete}`, {
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
       })
         .then((response) => {
-          const res = response.data.message;
-          console.log(`Borrar ${id}`);
-          this.deleteSnackbar(res);
+          const response_message = response.data.message;
+         
+          console.log(`${response_message}`);
+          this.deleteSnackbar(response_message);
           this.getInstructores();
         })
         .catch((err) => {
           console.log(err);
         })
     },
+    
     desactivar(item){
       const token = getAuthToken();
       const formdata = new FormData();
@@ -593,6 +649,28 @@ export default {
       })
         .then((response) => {
           const res = response.data.message;
+          this.mostrarSnackbar(res);
+          this.getInstructores();
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+      console.log(`Desactivar ${item.id_usuario}`);
+    },
+    activar(item){
+      const token = getAuthToken();
+      const formdata = new FormData();
+      formdata.append('status', item.status ? 2 : 1);
+      // newStatus = item.status  ? 1 :0;
+      axios.put(`https://ainstructores.adventistasumn.org/api/v1/changeStatus/${item.id_usuario}`, formdata, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      })
+        .then((response) => {
+          const res = response.data.message;
+          console.log("sd " + res);
           this.mostrarSnackbar2(res);
           this.getInstructores();
         })
@@ -600,7 +678,120 @@ export default {
           console.log(err);
         })
       console.log(`Desactivar ${item.id_usuario}`);
+    },
+    back(){
+      this.$router.push('/inicio');
+    },
+    generate_report(){
+      console.log(`Campo ${this.id_campo}`);
+      console.log(`Distrito ${this.id_distrito}`);
+      console.log(`Iglesia ${this.id_iglesia}`);
+      const token = getAuthToken();
+      axios.get(`https://ainstructores.adventistasumn.org/api/v1/get_report_pdf`, {
+        params: {
+          id_campo: this.id_campo,
+          id_distrito: this.id_distrito,
+          id_iglesia: this.id_iglesia
+        },
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          // responseType: 'blob'
+        })
+        .then((response) => {
+          console.log(`Response ${response}`);
+          const data = response.data.result;
+          this.generate_PDF(data);
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .finally(() => {
+          this.dataLoading = false;
+        });
+    },
+    generate_PDF(data) {
+      const doc = new jsPDF();
+
+      // Iterar sobre los datos para agregarlos al PDF
+      Object.keys(data).forEach(campo => {
+        const distritos = data[campo];
+
+        Object.keys(distritos).forEach(distrito => {
+          const iglesias = distritos[distrito];
+
+          Object.keys(iglesias).forEach(iglesia => {
+            const usuarios = iglesias[iglesia];
+
+            // Encabezados para cada sección de iglesia
+            doc.setFontSize(14);
+            doc.text(`INSTRUCTOR MULTIPLICADOR`, 10, 20);
+            doc.text(`UNIÓN MEXICANA DEL NORTE`, 90, 20);
+            doc.setFontSize(12);
+            doc.text(`CAMPO: ${campo}`, 8, 35);
+            doc.text(`DISTRITO: ${distrito}`, 68, 35);
+            doc.text(`IGLESIA: ${iglesia}`, 128, 35);
+
+            // Encabezados de la tabla
+            doc.setFontSize(10);
+            doc.setFillColor(0, 100, 211); 
+            doc.rect(5, 40, 200, 10, 'F'); // Rectángulo encabezado
+            doc.setTextColor(255); 
+            doc.text('Nombre', 8, 45);
+            doc.text('Apellido Paterno', 36, 45);
+            doc.text('Apellido Materno', 67, 45);
+            doc.text('Email', 120, 45);
+            doc.text('Celular', 156, 45);
+            doc.text('Matrícula', 188, 45);
+
+            // Dibujar celdas y agregar datos de los usuarios
+            doc.setTextColor(0); // Restaurar color de texto normal
+            usuarios.forEach((usuario, index) => {
+              const y = 55 + (index * 10); // Espacio entre filas
+
+              // Dibujar celdas para cada fila
+              doc.rect(5, y - 5, 30, 10); // Celda Nombre
+              doc.rect(35, y - 5, 30, 10); // Celda Apellido Paterno
+              doc.rect(65, y - 5, 30, 10); // Celda Apellido Materno
+              doc.rect(95, y - 5, 60, 10); // Celda Email
+              doc.rect(155, y - 5, 30, 10); // Celda Celular
+              doc.rect(185, y - 5, 20, 10); // Celda Matrícula
+
+              // Agregar datos dentro de las celdas
+              doc.text(usuario.nombre, 8, y);
+              doc.text(usuario.a_paterno, 36, y);
+              doc.text(usuario.a_materno, 67, y);
+              doc.text(usuario.email, 97, y);
+              doc.text(usuario.celular, 156, y);
+              doc.text(usuario.i_matricula, 188, y);
+
+              // Agregar nueva página si es necesario
+              if (index === usuarios.length - 1 && y > 250) {
+                doc.addPage();
+              }
+            });
+
+            // Agregar salto de página después de cada iglesia
+            if (Object.keys(iglesias).indexOf(iglesia) < Object.keys(iglesias).length - 1) {
+              doc.addPage();
+            }
+          });
+
+          if (Object.keys(distritos).indexOf(distrito) < Object.keys(distritos).length - 1) {
+            doc.addPage();
+          }
+        });
+
+        if (Object.keys(data).indexOf(campo) < Object.keys(data).length - 1) {
+          doc.addPage();
+        }
+      });
+
+      doc.save('reporte_instructores.pdf');
     }
+
+    
+
 
   },
 
@@ -609,7 +800,7 @@ export default {
 
 <style>
 .custom-datatable {
-  /* Cambia el color de las líneas divisorias horizontales (entre filas) */
+  
   border-bottom: 2px solid blue;
 }
 
@@ -637,7 +828,7 @@ export default {
 
 </style>
 <style scoped>
-.v-stepper {
+/* .v-stepper {
   box-shadow: none;
 }
 
@@ -723,7 +914,7 @@ export default {
 .v-stepper__step--complete .v-stepper__step__step:hover::after,
 .v-stepper__step--incomplete .v-stepper__step__step:hover::after {
   color: #4caf50;
-}
+} */
 
 .accions{
   display: flex;
@@ -731,13 +922,29 @@ export default {
   gap: 2rem;
 }
 
-.margin-padding {
+/* .margin-padding {
    margin: 1.5rem 2rem 0 2rem;
  
-} 
+}  */
 .divider{
    margin: 1.5rem 0 0 0;
  
 } 
-
+.spacer{
+  padding-top: 3.5rem;
+  /* padding: 3.5rem 0rem 0rem ; */
+}
+.md-button.md-success{
+  background-color: #293696 !important;
+  color: bisque !important;
+  margin-left: .2rem !important;
+}
+.color-btn{
+  background-color: rgb(173, 184, 19) !important;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+}
 </style>

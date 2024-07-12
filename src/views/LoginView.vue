@@ -1,14 +1,15 @@
 <template>
+  
     <v-app>
       <v-progress-linear
-      v-if="isLoggingIn"
-      color="accent"
-      indeterminate
-    ></v-progress-linear>
-    <v-snackbar v-model="snackbar" :timeout="timeout" :color="snackbarColor" absolute centered right shaped top>
-      {{ snackbarMessage }}
-      <v-btn @click="snackbar = false" icon> </v-btn>
-    </v-snackbar>
+        v-if="isLoggingIn"
+        color="accent"
+        indeterminate
+      ></v-progress-linear>
+      <v-snackbar v-model="snackbar" :timeout="timeout" :color="snackbarColor" absolute centered right shaped top>
+        {{ snackbarMessage }}
+        <v-btn @click="snackbar = false" icon> </v-btn>
+      </v-snackbar>
       <v-content class="logins">
        
           <v-row aling="center" justify="center" class="logins">
@@ -72,10 +73,42 @@
               </v-card>
             </v-col>
           </v-row>
-      
+          
       </v-content>
+      <template>
+    
+        <div class="text-center">
+            <!-- <v-btn
+              color="indigo"
+              @click="snackbar1 = true"
+            >
+              Open Snackbar
+            </v-btn> -->
+
+            <v-snackbar
+              v-model="snackbar1"
+              :timeout="timeout1"
+              vertical
+            >
+              <div class="text-subtitle-1 pb-2">!IMPORTANTE¡</div>
+
+              <p>Si no puedes iniciar sesión comunicate con tu pastor </p>
+
+              <template v-slot:actions>
+                <v-btn
+                  color="red"
+                  variant="text"
+                  @click="snackbar1 = false"
+                >
+                  Close
+                </v-btn>
+              </template>
+            </v-snackbar>
+        </div>
+      </template>
     </v-app>
   </template>
+  
   <script>
   import axios from "axios";
   import {setAuthToken,setUserRole,setIdCampo,setIdDistrito} from '@/utils/auth';
@@ -84,10 +117,15 @@
     data() {
       return {
         message:'',
+
         snackbar: false,
         snackbarMessage: '',
         snackbarColor: 'error',
         timeout: '',
+
+        snackbar1:false,
+        timeout1:'',
+
         usuario: "",
         password: "",
         role:'',
@@ -116,6 +154,12 @@
         this.snackbar = true; 
         this.timeout=4600;
       },
+
+      mostrarSnackbar2() {
+        this.snackbar1 = true; 
+        this.timeout1=5600;
+      },
+
       isStep1Complete() {
         return this.usuario && this.password ;
       },
@@ -161,10 +205,10 @@
           .catch((error) => {
             if (error.response && error.response.data && error.response.data.message) {
                 const errorMessage = error.response.data.message;
-                console.log(errorMessage); // Esto mostrará el mensaje de error en la consola
-
+                
                 // Aquí puedes mostrar el mensaje de error en un Snackbar o cualquier otro componente de notificación
                 this.mostrarSnackbar(errorMessage);
+                this.mostrarSnackbar2();
               } else {
                 console.error("Error desconocido:", error);
               }

@@ -1,5 +1,6 @@
 <template>
-  <v-app>
+  <!-- <v-app> -->
+  <div class="spacer">
     <v-snackbar v-model="snackbar" :timeout="timeout" color="success" absolute centered right top shaped>
       {{ snackbarMessage }}
       <v-btn @click="snackbar = false" icon> </v-btn>
@@ -8,14 +9,19 @@
       :loading="dataLoading">
       <v-progress-circular indeterminate color="primary" size="32"></v-progress-circular>
       <template v-slot:top>
-        <v-col cols="10" sm="8" md="4">
-          <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" filled rounded dense
-            :cols="9"></v-text-field>
-        </v-col>
-
-        <v-toolbar flat>
-          <v-toolbar-title>Discipulos</v-toolbar-title>
+        <v-row>
+          <v-col cols="10" sm="8" md="4">
+            <v-text-field v-model="search" cla append-icon="mdi-magnify" label="Search" filled rounded dense
+              :cols="9"></v-text-field> 
+          </v-col>
           <v-divider class="mx-4" inset vertical></v-divider>
+          <v-toolbar-title>Discipulos</v-toolbar-title>
+        </v-row>
+       
+        <v-toolbar flat>
+
+        
+          <md-button @click="back" color="primary" class="md-raised md-success">Atras</md-button>
           <v-spacer></v-spacer>
           <v-dialog v-model="dialog" fullscreen>
             <template v-slot:activator="{ on, attrs }">
@@ -169,7 +175,8 @@
         </v-icon>
       </template> -->
     </v-data-table>
-  </v-app>
+  </div>
+  <!-- </v-app> -->
 </template>
 <script>
 import axios from 'axios';
@@ -200,7 +207,7 @@ export default {
       { text: 'Fecha de Nacimiento', value: 'd_fechaNacimiento' },
       { text: 'Sexo', value: 'd_sexo' },
       { text: 'Acciones', value: 'acciones', sortable: false },
-      // { text: 'Evidencias', value: 'evidencias', sortable: false },
+      { text: 'Evidencias', value: 'evidencias', sortable: false },
     ],
 
     discipulos: [],
@@ -488,6 +495,9 @@ export default {
       }
       this.close()
     },
+    back(){
+      this.$router.push('/inicio');
+    },
   },
 }
 </script>
@@ -515,6 +525,9 @@ export default {
   
   background-size: cover;
   color: white;
+}
+.spacer{
+  padding-top: 4.5rem;
 }
 /* background-opacity: 0.5; */
 </style>

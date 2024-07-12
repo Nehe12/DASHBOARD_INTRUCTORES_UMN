@@ -1,5 +1,5 @@
 <template>
-    <!-- <div class="content"> -->
+    <div class="spacer">
       <div class="md-layout">
         <div class="md-layout-item md-medium-size-100 md-size-66 ">
           <EditProfileForm data-background-color="green" :id="id_usuario"> </EditProfileForm>
@@ -8,7 +8,7 @@
           <UserCard :id="id_usuario"> </UserCard>
         </div>
       </div>
-    <!-- </div> -->
+    </div>
   </template>
   
 <script>
@@ -28,4 +28,8 @@ import  EditProfileForm  from './UserProfile/EditedProfileForm.vue';
     }
   };
   </script>
-  
+<style>
+  .spacer{
+    padding-top: 4.5rem;
+  }
+</style>

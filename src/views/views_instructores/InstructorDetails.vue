@@ -1,247 +1,250 @@
 <template>
-    <div>
-      
-    <form>
-      <md-card>
-        <md-card-header :data-background-color="dataBackgroundColor">
-          <h4 class="title">Editar Perfil del Instructor {{ instructor.nombre }}</h4>
-          <p class="category">Complete los datos del perfil</p>
-        </md-card-header>
-  
-        <md-card-content>
-          <v-snackbar v-model="snackbar_instructor" :timeout="timeout" color="blue darken-4" absolute centered right top shaped>
-            {{ snackbarMessage }}
-            <v-btn @click="snackbar = false" icon> </v-btn>
-          </v-snackbar>
-          <div class="md-layout">
-            <!-- <div class="md-layout-item md-small-size-100 md-size-33">
-              <md-field>
-                <label>Company (disabled)</label>
-                <md-input v-model="disabled" disabled></md-input>
-              </md-field>
-            </div> -->
-            <div class="md-layout-item md-small-size-100 md-size-33">
-              <md-field>
-                <label>Nombre de usuario</label>
-                <md-input v-model="instructor.nombre" disabled type="text"></md-input>
-              </md-field>
+    <div class="spacer">
+      <form>
+        <md-card>
+          <md-card-header :data-background-color="dataBackgroundColor">
+            <h4 class="title">Editar Perfil del Instructor {{ instructor.nombre }}</h4>
+            <p class="category">Complete los datos del perfil</p>
+          </md-card-header>
+    
+          <md-card-content>
+            <v-snackbar v-model="snackbar_instructor" :timeout="timeout" color="blue darken-4" absolute centered right top shaped>
+              {{ snackbarMessage }}
+              <v-btn @click="snackbar = false" icon> </v-btn>
+            </v-snackbar>
+            <div class="md-layout">
+              <!-- <div class="md-layout-item md-small-size-100 md-size-33">
+                <md-field>
+                  <label>Company (disabled)</label>
+                  <md-input v-model="disabled" disabled></md-input>
+                </md-field>
+              </div> -->
+              <div class="md-layout-item md-small-size-100 md-size-33">
+                <md-field>
+                  <label>Nombre de usuario</label>
+                  <md-input v-model="instructor.nombre" disabled type="text"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-33">
+                <md-field>
+                  <label>Dirección de correo</label>
+                  <md-input v-model="instructor.email" type="email"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-50">
+                <md-field>
+                  <label>Apellido Paterno</label>
+                  <md-input v-model="instructor.a_paterno" disabled type="text"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-50">
+                <md-field>
+                  <label>Apellido Materno</label>
+                  <md-input v-model="instructor.a_materno"  type="text"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-100">
+                <md-field>
+                  <label>Dirección</label>
+                  <md-input v-model="instructor.direccion" type="text"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-33">
+                <md-field>
+                  <label>Colonia</label>
+                  <md-input v-model="instructor.colonia" type="text"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-33">
+                <md-field>
+                  <label>Celular</label>
+                  <md-input v-model="instructor.celular" type="tel"></md-input>
+                </md-field>
+              </div>
+              <div class="md-layout-item md-small-size-100 md-size-33">
+                <md-field>
+                  <label>Codigo Postal</label>
+                  <md-input v-model="instructor.cpostal" type="number"></md-input>
+                </md-field>
+              </div>
+              <!-- <div class="md-layout-item md-size-100">
+                <md-field maxlength="5">
+                  <label>About Me</label>
+                  <md-textarea v-model="aboutme"></md-textarea>
+                </md-field>
+              </div> -->
+              <div class="md-layout-item md-size-100 text-right">
+                <md-button @click="back()" class="md-raised md-success">Atras</md-button>
+                <md-button @click="update_instructor()" class="md-raised md-success">Actualizar Perfil</md-button>
+              </div>
+              <div class="md-layout-item md-size-100 text-right">
+                
+              </div>
             </div>
-            <div class="md-layout-item md-small-size-100 md-size-33">
-              <md-field>
-                <label>Dirección de correo</label>
-                <md-input v-model="instructor.email" type="email"></md-input>
-              </md-field>
-            </div>
-            <div class="md-layout-item md-small-size-100 md-size-50">
-              <md-field>
-                <label>Apellido Paterno</label>
-                <md-input v-model="instructor.a_paterno" disabled type="text"></md-input>
-              </md-field>
-            </div>
-            <div class="md-layout-item md-small-size-100 md-size-50">
-              <md-field>
-                <label>Apellido Materno</label>
-                <md-input v-model="instructor.a_materno"  type="text"></md-input>
-              </md-field>
-            </div>
-            <div class="md-layout-item md-small-size-100 md-size-100">
-              <md-field>
-                <label>Dirección</label>
-                <md-input v-model="instructor.direccion" type="text"></md-input>
-              </md-field>
-            </div>
-            <div class="md-layout-item md-small-size-100 md-size-33">
-              <md-field>
-                <label>Colonia</label>
-                <md-input v-model="instructor.colonia" type="text"></md-input>
-              </md-field>
-            </div>
-            <div class="md-layout-item md-small-size-100 md-size-33">
-              <md-field>
-                <label>Celular</label>
-                <md-input v-model="instructor.celular" type="tel"></md-input>
-              </md-field>
-            </div>
-            <div class="md-layout-item md-small-size-100 md-size-33">
-              <md-field>
-                <label>Codigo Postal</label>
-                <md-input v-model="instructor.cpostal" type="number"></md-input>
-              </md-field>
-            </div>
-            <!-- <div class="md-layout-item md-size-100">
-              <md-field maxlength="5">
-                <label>About Me</label>
-                <md-textarea v-model="aboutme"></md-textarea>
-              </md-field>
-            </div> -->
-            <div class="md-layout-item md-size-100 text-right">
-              <md-button @click="update_instructor()" class="md-raised md-success">Actualizar Perfil</md-button>
-            </div>
-          </div>
-          <v-row class="justify-end">
-          <v-switch v-model="showDiscipulos" label="Mostrar Discípulos" color="green"></v-switch>
-        </v-row>
-        </md-card-content>
-      </md-card>
-    </form>
-    <v-card v-if="showDiscipulos" >
-        <!-- <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" filled rounded dense
-          :cols="9"></v-text-field>
-        <v-data-table :headers="headerDiscipulos" :items="discipulos" :search="search" :dense="false" :elevation="0"
-          hide-default-footer>
-          <template v-slot:[`item.acciones`]="{ item }">
-            <v-icon small color="blue" class="mr-2" @click="editItem(item)">
-              mdi-pencil
-            </v-icon>
-            <v-icon small color="red" @click="deleteItem(item)">
-              mdi-delete
-            </v-icon>
-            <p>{{ item.id_discipulo }}</p>
-          </template>
-        </v-data-table> -->
-        <v-snackbar v-model="snackbar" :timeout="timeout" color="success" absolute centered right top shaped>
-      {{ snackbarMessage }}
-      <v-btn @click="snackbar = false" icon> </v-btn>
-    </v-snackbar>
-        <v-data-table :headers="headerDiscipulos" :items="discipulos" :search="search" sort-by="d_nombre" class="elevation-1"
-      :loading="dataLoading">
-      <v-progress-circular indeterminate color="primary" size="32"></v-progress-circular>
-      <template v-slot:top>
-        <v-col cols="10" sm="8" md="4">
-          <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" filled rounded dense
+            <v-row class="justify-end">
+            <v-switch v-model="showDiscipulos" label="Mostrar Discípulos" color="green"></v-switch>
+          </v-row>
+          </md-card-content>
+        </md-card>
+      </form>
+      <v-card v-if="showDiscipulos" >
+          <!-- <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" filled rounded dense
             :cols="9"></v-text-field>
-        </v-col>
-
-        <v-toolbar flat>
-          <v-toolbar-title>Discipulos</v-toolbar-title>
-          <v-divider class="mx-4" inset vertical></v-divider>
-          <v-spacer></v-spacer>
-          <v-dialog v-model="dialog" fullscreen>
-            <template v-slot:activator="{ on, attrs }">
-              <v-btn dark class="mb-2 btn" v-bind="attrs" v-on="on">
-                Nuevo Discipulo
-              </v-btn>
+          <v-data-table :headers="headerDiscipulos" :items="discipulos" :search="search" :dense="false" :elevation="0"
+            hide-default-footer>
+            <template v-slot:[`item.acciones`]="{ item }">
+              <v-icon small color="blue" class="mr-2" @click="editItem(item)">
+                mdi-pencil
+              </v-icon>
+              <v-icon small color="red" @click="deleteItem(item)">
+                mdi-delete
+              </v-icon>
+              <p>{{ item.id_discipulo }}</p>
             </template>
-            <v-card>
-              <v-card-title class="dialog-header header-background">
-                <v-btn color="white" icon @click="dialog = false">
-                  <v-icon color="red"> mdi-close</v-icon>
+          </v-data-table> -->
+          <v-snackbar v-model="snackbar" :timeout="timeout" color="success" absolute centered right top shaped>
+        {{ snackbarMessage }}
+        <v-btn @click="snackbar = false" icon> </v-btn>
+      </v-snackbar>
+          <v-data-table :headers="headerDiscipulos" :items="discipulos" :search="search" sort-by="d_nombre" class="elevation-1"
+        :loading="dataLoading">
+        <v-progress-circular indeterminate color="primary" size="32"></v-progress-circular>
+        <template v-slot:top>
+          <v-col cols="10" sm="8" md="4">
+            <v-text-field v-model="search" append-icon="mdi-magnify" label="Search" filled rounded dense
+              :cols="9"></v-text-field>
+          </v-col>
+
+          <v-toolbar flat>
+            <v-toolbar-title>Discipulos</v-toolbar-title>
+            <v-divider class="mx-4" inset vertical></v-divider>
+            <v-spacer></v-spacer>
+            <v-dialog v-model="dialog" fullscreen>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn dark class="mb-2 btn" v-bind="attrs" v-on="on">
+                  Nuevo Discipulo
                 </v-btn>
-                <span class="text-h5">{{ formTitle }}</span>
-              </v-card-title>
+              </template>
+              <v-card>
+                <v-card-title class="dialog-header header-background">
+                  <v-btn color="white" icon @click="dialog = false">
+                    <v-icon color="red"> mdi-close</v-icon>
+                  </v-btn>
+                  <span class="text-h5">{{ formTitle }}</span>
+                </v-card-title>
 
-              <v-card-text>
-                <v-container>
-                  <v-row>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-text-field v-model="editedDiscipulo.d_nombre" label="Nombre" dense outlined class="mr-2"
-                        :rules="d_nombreRules" maxlength="30"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-text-field v-model="editedDiscipulo.d_apellidoPaterno" label="Apellido Paterno" dense outlined
-                        class="mr-2" :rules="d_apellidoPRules" maxlength="30"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-text-field v-model="editedDiscipulo.d_apellidoMaterno" label="Apellido Materno" dense outlined
-                        class="mr-2" maxlength="30"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-text-field v-model="editedDiscipulo.d_email" label="Email" dense outlined class="mr-2"
-                        :rules="d_emailRules" maxlength="30"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-text-field v-model="editedDiscipulo.d_phone" label="Telefono" dense outlined class="mr-2"
-                        :rules="d_phoneRules" maxlength="20"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-select v-model="editedDiscipulo.d_sexo" :items="editedDiscipulo.sexo_d" label="Sexo" dense
-                        outlined class="mr-2"></v-select>
-                      <div>
-                        Sexo Seleccionado: {{ editedDiscipulo.d_sexo }}
-                      </div>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
-                      <v-text-field v-model="editedDiscipulo.d_direccion" label="Direccion" dense outlined class="mr-2"
-                        :rules="d_direccionRules" maxlength="50"></v-text-field>
-                    </v-col>
+                <v-card-text>
+                  <v-container>
+                    <v-row>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-text-field v-model="editedDiscipulo.d_nombre" label="Nombre" dense outlined class="mr-2"
+                          :rules="d_nombreRules" maxlength="30"></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-text-field v-model="editedDiscipulo.d_apellidoPaterno" label="Apellido Paterno" dense outlined
+                          class="mr-2" :rules="d_apellidoPRules" maxlength="30"></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-text-field v-model="editedDiscipulo.d_apellidoMaterno" label="Apellido Materno" dense outlined
+                          class="mr-2" maxlength="30"></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-text-field v-model="editedDiscipulo.d_email" label="Email" dense outlined class="mr-2"
+                          :rules="d_emailRules" maxlength="30"></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-text-field v-model="editedDiscipulo.d_phone" label="Telefono" dense outlined class="mr-2"
+                          :rules="d_phoneRules" maxlength="20"></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-select v-model="editedDiscipulo.d_sexo" :items="editedDiscipulo.sexo_d" label="Sexo" dense
+                          outlined class="mr-2"></v-select>
+                        <div>
+                          Sexo Seleccionado: {{ editedDiscipulo.d_sexo }}
+                        </div>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-text-field v-model="editedDiscipulo.d_direccion" label="Direccion" dense outlined class="mr-2"
+                          :rules="d_direccionRules" maxlength="50"></v-text-field>
+                      </v-col>
 
-                    <v-col cols="12" sm="6" md="4">
-                      <v-menu ref="menu2" v-model="menu2" :close-on-content-click="false"
-                        :return-value.sync="editedDiscipulo.d_fechaNacimiento" transition="scale-transition" offset-y
-                        min-width="auto" dense outlined class="mr-2">
-                        <template v-slot:activator="{ on, attrs }">
-                          <label>Fecha de Nacimiento</label>
-                          <v-text-field v-model="editedDiscipulo.d_fechaNacimiento" prepend-icon="mdi-calendar" readonly
-                            v-bind="attrs" v-on="on"></v-text-field>
-                        </template>
-                        <v-date-picker v-model="editedDiscipulo.d_fechaNacimiento" no-title scrollable>
-                          <v-spacer></v-spacer>
-                          <v-btn text color="primary" @click="menu2 = false">
-                            Cancel
-                          </v-btn>
-                          <v-btn text color="primary" @click="$refs.menu2.save(editedDiscipulo.d_fechaNacimiento)">
-                            OK
-                          </v-btn>
-                        </v-date-picker>
-                      </v-menu>
-                    </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-menu ref="menu2" v-model="menu2" :close-on-content-click="false"
+                          :return-value.sync="editedDiscipulo.d_fechaNacimiento" transition="scale-transition" offset-y
+                          min-width="auto" dense outlined class="mr-2">
+                          <template v-slot:activator="{ on, attrs }">
+                            <label>Fecha de Nacimiento</label>
+                            <v-text-field v-model="editedDiscipulo.d_fechaNacimiento" prepend-icon="mdi-calendar" readonly
+                              v-bind="attrs" v-on="on"></v-text-field>
+                          </template>
+                          <v-date-picker v-model="editedDiscipulo.d_fechaNacimiento" no-title scrollable>
+                            <v-spacer></v-spacer>
+                            <v-btn text color="primary" @click="menu2 = false">
+                              Cancel
+                            </v-btn>
+                            <v-btn text color="primary" @click="$refs.menu2.save(editedDiscipulo.d_fechaNacimiento)">
+                              OK
+                            </v-btn>
+                          </v-date-picker>
+                        </v-menu>
+                      </v-col>
 
-                    <v-col cols="12" sm="6" md="4">
-                      <v-switch v-model="editedDiscipulo.status" label="Estatus"></v-switch>
-                    </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-switch v-model="editedDiscipulo.status" label="Estatus"></v-switch>
+                      </v-col>
 
-                  </v-row>
-                </v-container>
-              </v-card-text>
+                    </v-row>
+                  </v-container>
+                </v-card-text>
 
-              <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn class="btn" text @click="close">
-                  Cancel
-                </v-btn>
-                <v-btn class="btn" @click="save" type="submit" :disabled="!formCompletet()">
-                  Guardar
-                </v-btn>
-              </v-card-actions>
-            </v-card>
-          </v-dialog>
-          <v-dialog v-model="dialogDelete" max-width="500px">
-            <v-card>
-              <v-card-title class="text-h5">Are you sure you want to delete this item?</v-card-title>
-              <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn class="btn" text @click="closeDelete">Cancel</v-btn>
-                <v-btn class="btn" text @click="deleteItemConfirm">OK</v-btn>
-                <v-spacer></v-spacer>
-              </v-card-actions>
-            </v-card>
-          </v-dialog>
-        </v-toolbar>
-      </template>
-      <!-- <template v-slot:[`item.imagenes`]="{ item }">
+                <v-card-actions>
+                  <v-spacer></v-spacer>
+                  <v-btn class="btn" text @click="close">
+                    Cancel
+                  </v-btn>
+                  <v-btn class="btn" @click="save" type="submit" :disabled="!formCompletet()">
+                    Guardar
+                  </v-btn>
+                </v-card-actions>
+              </v-card>
+            </v-dialog>
+            <v-dialog v-model="dialogDelete" max-width="500px">
+              <v-card>
+                <v-card-title class="text-h5">Are you sure you want to delete this item?</v-card-title>
+                <v-card-actions>
+                  <v-spacer></v-spacer>
+                  <v-btn class="btn" text @click="closeDelete">Cancel</v-btn>
+                  <v-btn class="btn" text @click="deleteItemConfirm">OK</v-btn>
+                  <v-spacer></v-spacer>
+                </v-card-actions>
+              </v-card>
+            </v-dialog>
+          </v-toolbar>
+        </template>
+        <!-- <template v-slot:[`item.imagenes`]="{ item }">
 
-        <v-icon v-if="item.imagen_1" color="success">mdi-check</v-icon>
-        <v-icon v-if="item.imagen_2" color="success">mdi-check</v-icon>
-        <v-icon v-if="item.imagen_3" color="success">mdi-check</v-icon>
-        <v-icon v-if="item.imagen_1 && item.imagen_2 && item.imagen_3" color="error">mdi-flag</v-icon>
-      </template> -->
+          <v-icon v-if="item.imagen_1" color="success">mdi-check</v-icon>
+          <v-icon v-if="item.imagen_2" color="success">mdi-check</v-icon>
+          <v-icon v-if="item.imagen_3" color="success">mdi-check</v-icon>
+          <v-icon v-if="item.imagen_1 && item.imagen_2 && item.imagen_3" color="error">mdi-flag</v-icon>
+        </template> -->
 
-      <template v-slot:[`item.acciones`]="{ item }">
-        <v-icon small color="blue" class="mr-2" @click="editItem(item)">
-          mdi-pencil
-        </v-icon>
-        <v-icon small color="red" @click="deleteItem(item)">
-          mdi-delete
-        </v-icon>
-      </template>
-      
-    </v-data-table>
+        <template v-slot:[`item.acciones`]="{ item }">
+          <v-icon small color="blue" class="mr-2" @click="editItem(item)">
+            mdi-pencil
+          </v-icon>
+          <v-icon small color="red" @click="deleteItem(item)">
+            mdi-delete
+          </v-icon>
+        </template>
         
+      </v-data-table>
+          
       </v-card>
     </div>
   </template>
   <script>
-  import { getAuthToken } from "@/utils/auth";
+  import { getAuthToken,getUserRole } from "@/utils/auth";
   import axios from 'axios';
   export default {
     
@@ -603,9 +606,31 @@
           // const texto = "response.data.msg";
           //     this.mostrarSnackbar(texto);
           //     console.log(texto);
+        },
+        back(){
+          const role = getUserRole();
+          switch(role){
+                case "1":
+                  this.$router.push('/inicio/discipulos');
+                break;
+                case "2":
+                  this.$router.push('/inicio/instructores_distrito');
+                break;
+                case "3":
+                  this.$router.push('/inicio/instructores_asociacion');
+                break;
+                case "4":
+                  this.$router.push('/inicio/instructores_union');
+                break;
+            }
         }
     }
   };
   </script>
-  <style></style>
+<style>
+  .spacer{
+    /* padding: 3.5rem 0rem 0rem ; */
+      padding-top: 3.5rem;
+    }
+</style>
   
