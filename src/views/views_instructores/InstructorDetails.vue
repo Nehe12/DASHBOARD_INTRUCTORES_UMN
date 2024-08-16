@@ -193,6 +193,34 @@
                         <v-switch v-model="editedDiscipulo.status" label="Estatus"></v-switch>
                       </v-col>
 
+                      <v-col cols="12" sm="6" md="4">
+                        <v-file-input v-model="editedDiscipulo.imagen_1" label="Evidencia 1" name="imagen_1"
+                          accept="image/*" dense outlined class="mr-2"></v-file-input>
+
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-file-input v-model="editedDiscipulo.imagen_2" label="Evidencia 2" name="imagen_2"
+                          accept="image/*" dense outlined class="mr-2"></v-file-input>
+
+                      </v-col>
+                      <v-col cols="12" sm="6" md="4">
+                        <v-file-input v-model="editedDiscipulo.imagen_3" label="Evidencia 3" name="imagen_3"
+                          accept="image/*" dense outlined class="mr-2"></v-file-input>
+                      </v-col>
+                      <v-row>
+                        <v-col xs="3" lg="3" xl="3">
+                          <p>Evidencia 1</p>
+                          <v-img :src="imagen_1Url" width="150px" height="150px"></v-img>
+                        </v-col>
+                        <v-col xs="3" lg="3" xl="3">
+                          <p>Evidencia 2</p>
+                          <v-img :src="imagen_2Url" width="150px" height="150px"></v-img>
+                        </v-col>
+                        <v-col xs="3" lg="3" xl="3">
+                          <p>Evidencia 3</p>
+                          <v-img :src="imagen_3Url" width="150px" height="150px"></v-img>
+                        </v-col>
+                      </v-row>
                     </v-row>
                   </v-container>
                 </v-card-text>
@@ -221,13 +249,13 @@
             </v-dialog>
           </v-toolbar>
         </template>
-        <!-- <template v-slot:[`item.imagenes`]="{ item }">
+        <template v-slot:[`item.imagenes`]="{ item }">
 
           <v-icon v-if="item.imagen_1" color="success">mdi-check</v-icon>
           <v-icon v-if="item.imagen_2" color="success">mdi-check</v-icon>
           <v-icon v-if="item.imagen_3" color="success">mdi-check</v-icon>
           <v-icon v-if="item.imagen_1 && item.imagen_2 && item.imagen_3" color="error">mdi-flag</v-icon>
-        </template> -->
+        </template>
 
         <template v-slot:[`item.acciones`]="{ item }">
           <v-icon small color="blue" class="mr-2" @click="editItem(item)">
@@ -266,6 +294,7 @@
         { text: "Fecha de Nacimiento", value: 'd_fechaNacimiento' },
         { text: "Telefono", value: 'd_phone' },
         { text: 'Acciones', value: 'acciones', sortable: false },
+        { text: 'Evidencias', value: 'evidencias', sortable: false },
         ],
         search: '',
 
@@ -379,6 +408,15 @@
         formTitle() {
         return this.editedIndex === -1 ? 'Nuevo Discipulo' : 'Editar Discipulo'
         },
+        imagen_1Url() {
+          return this.editedDiscipulo.imagen_1 ? `data:image/png;base64, ${this.editedDiscipulo.imagen_1}` : '';
+        },
+        imagen_2Url() {
+          return this.editedDiscipulo.imagen_2 ? `data:image/png;base64, ${this.editedDiscipulo.imagen_2}` : '';
+        },
+        imagen_3Url() {
+          return this.editedDiscipulo.imagen_3 ? `data:image/png;base64, ${this.editedDiscipulo.imagen_3}` : '';
+        }
         
     },
     methods:{
@@ -631,6 +669,12 @@
   .spacer{
     /* padding: 3.5rem 0rem 0rem ; */
       padding-top: 3.5rem;
+    }
+    .header-background {
+      background-image: url('@/assets/images/orando.jpg');
+      
+      background-size: cover;
+      color: white;
     }
 </style>
   

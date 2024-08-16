@@ -97,7 +97,7 @@
                       <v-switch v-model="editedDiscipulo.status" :label="editedDiscipulo.status ? 'Activo' : 'Inactivo'"></v-switch>
                     </v-col>
 
-                    <!-- <v-col cols="12" sm="6" md="4">
+                    <v-col cols="12" sm="6" md="4">
                       <v-file-input v-model="editedDiscipulo.imagen_1" label="Evidencia 1" name="imagen_1"
                         accept="image/*" dense outlined class="mr-2"></v-file-input>
 
@@ -124,7 +124,7 @@
                         <p>Evidencia 3</p>
                         <v-img :src="imagen_3Url" width="150px" height="150px"></v-img>
                       </v-col>
-                    </v-row> -->
+                    </v-row>
                   </v-row>
                 </v-container>
               </v-card-text>
@@ -287,7 +287,7 @@ export default {
     formTitle() {
       return this.editedIndex === -1 ? 'Nuevo Discipulo' : 'Editar Discipulo'
     },
-   /* imagen_1Url() {
+   /*imagen_1Url() {
       return `data:image/png;base64, ${this.editedDiscipulo.imagen_1}`;
     },
     imagen_2Url() {
@@ -296,6 +296,15 @@ export default {
     imagen_3Url() {
       return `data:image/png;base64, ${this.editedDiscipulo.imagen_3}`;
     },*/
+    imagen_1Url() {
+      return this.editedDiscipulo.imagen_1 ? `data:image/png;base64, ${this.editedDiscipulo.imagen_1}` : '';
+    },
+    imagen_2Url() {
+      return this.editedDiscipulo.imagen_2 ? `data:image/png;base64, ${this.editedDiscipulo.imagen_2}` : '';
+    },
+    imagen_3Url() {
+      return this.editedDiscipulo.imagen_3 ? `data:image/png;base64, ${this.editedDiscipulo.imagen_3}` : '';
+    }
   },
 
   watch: {

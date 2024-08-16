@@ -155,7 +155,7 @@
                       <v-btn @click="snackbar = false" icon> </v-btn>
                     </v-snackbar>
 
-                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search3"
+                    <v-data-table :headers="h_inactivos" :items="inst_inactivos" :loading="dataLoading" :search="search2"
                       class="custom-datatable" :items-per-page="25" sort-by="nombre">
                       
                       <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
@@ -220,7 +220,7 @@
                       {{ deleteMessage }}
                       <v-btn @click="snackbar = false" icon> </v-btn>
                     </v-snackbar> -->
-                    <v-data-table :headers="h_desactivados" :items="inst_desactivados" :loading="dataLoading" :search="search2"
+                    <v-data-table :headers="h_desactivados" :items="inst_desactivados" :loading="dataLoading" :search="search3"
                       class="custom-datatable" :items-per-page="25" sort-by="nombre">
                       <v-progress-circular indeterminate color="blue" size="32"></v-progress-circular>
                       
@@ -574,6 +574,7 @@ export default {
         case 'id_iglesia':
           this.id_iglesia = null;
           this.getInstrByDistrito();
+          //this.getInstructores();
           break;
         // Agrega más casos para otros filtros si es necesario
       }
